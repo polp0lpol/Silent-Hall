@@ -1,0 +1,8 @@
+- <https://sketchfab.com/3d-models/victorian-room-4683c8235c3044258ad993b2e4d34c18>
+- <https://sketchfab.com/3d-models/hallway-diorama-e9dc4df38de4429993eb970ab6ec6032>
+- <https://sketchfab.com/3d-models/free-gothic-victorian-mansion-3d-environment-0149bead014141519fd8a0536c3cd3c7>
+- <https://cerberies3d.itch.io/victorian-street-free>
+- <https://vinish.dev/free-3d-models/haunted-mansion-interior>
+- <https://polyhaven.com/textures>
+- <https://ambientcg.com/>
+- <https://textures.one/>
