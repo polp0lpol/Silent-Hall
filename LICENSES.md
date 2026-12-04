@@ -6,3 +6,15 @@
 - <https://polyhaven.com/textures>
 - <https://ambientcg.com/>
 - <https://textures.one/>
+
+## Textures - ambientCG (CC0 1.0)
+
+- https://ambientcg.com/view?id=WoodFloor003
+- https://ambientcg.com/view?id=WoodFloor023
+- https://ambientcg.com/view?id=Wallpaper001B
+- https://ambientcg.com/view?id=Wallpaper002A
+- https://ambientcg.com/view?id=Plaster007
+- https://ambientcg.com/view?id=Bricks003
+- https://ambientcg.com/view?id=Metal063
+- https://ambientcg.com/view?id=Fabric085
+
