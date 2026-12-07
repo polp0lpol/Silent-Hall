@@ -220,14 +220,14 @@ QualitySettings:
     excludedTargetPlatforms: []
   - serializedVersion: 5
     name: Very High
-    pixelLightCount: 3
+    pixelLightCount: 4
     shadows: 2
     shadowResolution: 2
     shadowProjection: 1
     shadowCascades: 2
-    shadowDistance: 70
+    shadowDistance: 45
     shadowNearPlaneOffset: 3
-    shadowCascade2Split: 0.33333334
+    shadowCascade2Split: 0.22
     shadowCascade4Split: {x: 0.06666667, y: 0.2, z: 0.46666667}
     shadowmaskMode: 1
     skinWeights: 4
@@ -236,8 +236,8 @@ QualitySettings:
     anisotropicTextures: 2
     antiAliasing: 2
     softParticles: 1
-    softVegetation: 1
-    realtimeReflectionProbes: 1
+    softVegetation: 0
+    realtimeReflectionProbes: 0
     billboardsFaceCameraPosition: 1
     useLegacyDetailDistribution: 0
     adaptiveVsync: 0
@@ -245,7 +245,7 @@ QualitySettings:
     realtimeGICPUUsage: 50
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
-    lodBias: 1.5
+    lodBias: 1.1
     meshLodThreshold: 1
     maximumLODLevel: 0
     enableLODCrossFade: 1
@@ -277,10 +277,10 @@ QualitySettings:
     shadows: 2
     shadowResolution: 2
     shadowProjection: 1
-    shadowCascades: 4
-    shadowDistance: 150
+    shadowCascades: 2
+    shadowDistance: 55
     shadowNearPlaneOffset: 3
-    shadowCascade2Split: 0.33333334
+    shadowCascade2Split: 0.22
     shadowCascade4Split: {x: 0.06666667, y: 0.2, z: 0.46666667}
     shadowmaskMode: 1
     skinWeights: 255
@@ -289,8 +289,8 @@ QualitySettings:
     anisotropicTextures: 2
     antiAliasing: 2
     softParticles: 1
-    softVegetation: 1
-    realtimeReflectionProbes: 1
+    softVegetation: 0
+    realtimeReflectionProbes: 0
     billboardsFaceCameraPosition: 1
     useLegacyDetailDistribution: 0
     adaptiveVsync: 0
@@ -298,7 +298,7 @@ QualitySettings:
     realtimeGICPUUsage: 100
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
-    lodBias: 2
+    lodBias: 1.3
     meshLodThreshold: 1
     maximumLODLevel: 0
     enableLODCrossFade: 1
