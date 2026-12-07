@@ -15,8 +15,7 @@ namespace SilentHall.Gameplay
         {
             Time.timeScale = 1f;
             AudioListener.pause = false;
-            if (PlayerPrefs.HasKey("MasterVolume"))
-                AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("MasterVolume") / 100f);
+            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("MasterVolume", 50f) / 100f);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
