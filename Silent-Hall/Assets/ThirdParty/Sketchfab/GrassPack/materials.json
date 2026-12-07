@@ -1,0 +1,64 @@
+{
+ "asset": "GrassPack",
+ "materials": [
+  {
+   "name": "GrassPack_Grass_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Grass_Mat_baseColor.png",
+   "normal": "Textures/Grass_Mat_normal_N.jpg",
+   "ms": "Textures/Grass_Mat_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  },
+  {
+   "name": "GrassPack_Tall_grass_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Tall_grass_Mat_baseColor.png",
+   "normal": "Textures/Tall_grass_Mat_normal_N.jpg",
+   "ms": "Textures/Tall_grass_Mat_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "GrassAged.fbx",
+  "GrassDry.fbx",
+  "GrassFresh.fbx",
+  "GrassTallHigh.fbx",
+  "GrassTallLow.fbx"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "asset": "PH_standing_picture_frame_02",
+ "materials": [
+  {
+   "name": "PH_standing_picture_frame_02_standing_picture_frame_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/standing_picture_frame_02_diff_1k.jpg",
+   "normal": "Textures/standing_picture_frame_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/standing_picture_frame_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_standing_picture_frame_02_standing_picture_frame_02_artwork",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/standing_picture_frame_02_artwork_diff_1k.jpg",
+   "ms": "Textures/standing_picture_frame_02_artwork_rough_1k_MS.png",
+   "hasAO": false,
+   "normal": "",
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_standing_picture_frame_02_standing_picture_frame_02_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/standing_picture_frame_02_diff_1k.png",
+   "normal": "Textures/standing_picture_frame_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/standing_picture_frame_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "standing_picture_frame_02.fbx"
+ ]
+}

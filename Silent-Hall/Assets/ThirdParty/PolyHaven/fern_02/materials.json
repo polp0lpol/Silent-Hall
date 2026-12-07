@@ -1,0 +1,34 @@
+{
+ "asset": "PH_fern_02",
+ "materials": [
+  {
+   "name": "PH_fern_02_fern_02",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/fern_02_diff_1k.png",
+   "normal": "Textures/fern_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/fern_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "fern_02.fbx"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "asset": "PH_large_iron_gate",
+ "materials": [
+  {
+   "name": "PH_large_iron_gate_large_iron_gate",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/large_iron_gate_diff_2k.jpg",
+   "normal": "Textures/large_iron_gate_nor_gl_2k_N.jpg",
+   "ms": "Textures/large_iron_gate_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "large_iron_gate.fbx"
+ ]
+}

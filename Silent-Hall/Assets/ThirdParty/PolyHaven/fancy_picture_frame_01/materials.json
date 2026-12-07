@@ -1,0 +1,60 @@
+{
+ "asset": "PH_fancy_picture_frame_01",
+ "materials": [
+  {
+   "name": "PH_fancy_picture_frame_01_fancy_picture_frame_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/fancy_picture_frame_01_diff_1k.jpg",
+   "normal": "Textures/fancy_picture_frame_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/fancy_picture_frame_01_rough_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_fancy_picture_frame_01_fancy_picture_frame_01_canvas",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/fancy_picture_frame_01_canvas_diff_1k.jpg",
+   "normal": "Textures/fancy_picture_frame_01_canvas_nor_gl_1k_N.jpg",
+   "ms": "Textures/fancy_picture_frame_01_canvas_rough_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "fancy_picture_frame_01.fbx"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "asset": "PH_brass_goblets",
+ "materials": [
+  {
+   "name": "PH_brass_goblets_brass_goblets_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_goblet_01_diff_1k.jpg",
+   "normal": "Textures/brass_goblet_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_goblet_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_goblets_brass_goblets_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_goblet_02_diff_1k.jpg",
+   "normal": "Textures/brass_goblet_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_goblet_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_goblets_brass_goblets_03",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_goblet_03_diff_1k.jpg",
+   "normal": "Textures/brass_goblet_03_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_goblet_03_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "brass_goblets.fbx"
+ ]
+}

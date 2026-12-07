@@ -1,0 +1,60 @@
+{
+ "asset": "PH_Chandelier_02",
+ "materials": [
+  {
+   "name": "PH_Chandelier_02_Chandelier_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Chandelier_02_diff_1k.jpg",
+   "normal": "Textures/Chandelier_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/Chandelier_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_Chandelier_02_Chandelier_02_bulb",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7272727489471436,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "Chandelier_02.fbx"
+ ]
+}

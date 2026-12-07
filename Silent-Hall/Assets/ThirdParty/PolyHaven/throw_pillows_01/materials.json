@@ -1,0 +1,34 @@
+{
+ "asset": "PH_throw_pillows_01",
+ "materials": [
+  {
+   "name": "PH_throw_pillows_01_throw_pillows_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/throw_pillows_01_diff_1k.jpg",
+   "normal": "Textures/throw_pillows_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/throw_pillows_01_rough_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "throw_pillows_01.fbx"
+ ]
+}

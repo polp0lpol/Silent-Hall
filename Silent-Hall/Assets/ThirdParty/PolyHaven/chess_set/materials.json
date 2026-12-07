@@ -1,0 +1,86 @@
+{
+ "asset": "PH_chess_set",
+ "materials": [
+  {
+   "name": "PH_chess_set_chess_set_board",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/chess_set_board_diff_1k.jpg",
+   "normal": "Textures/chess_set_board_nor_gl_1k_N.jpg",
+   "ms": "Textures/chess_set_board_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_chess_set_chess_set_pieces_black",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/chess_set_pieces_black_diff_1k.jpg",
+   "normal": "Textures/chess_set_pieces_black_nor_gl_1k_N.jpg",
+   "ms": "Textures/chess_set_pieces_black_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_chess_set_chess_set_pieces_white",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/chess_set_pieces_white_diff_1k.jpg",
+   "normal": "Textures/chess_set_pieces_white_nor_gl_1k_N.jpg",
+   "ms": "Textures/chess_set_pieces_white_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "chess_set.fbx"
+ ]
+}

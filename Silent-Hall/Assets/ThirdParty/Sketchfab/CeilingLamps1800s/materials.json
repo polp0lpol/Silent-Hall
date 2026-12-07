@@ -1,0 +1,61 @@
+{
+ "asset": "CeilingLamps",
+ "materials": [
+  {
+   "name": "CeilingLamps_Late_1800s_Ceiling_Lamp_Type_A_Austere",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Austere_baseColor.jpg",
+   "normal": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Austere_normal_N.jpg",
+   "ms": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Austere_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "CeilingLamps_Late_1800s_Ceiling_Lamp_Type_A_Ornate",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Ornate_baseColor.jpg",
+   "normal": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Ornate_normal_N.jpg",
+   "ms": "Textures/Late_1800s_Ceiling_Lamp_Type_A_Ornate_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "CeilingLampAustere.fbx",
+  "CeilingLampOrnate.fbx"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "asset": "Mansion",
+ "materials": [
+  {
+   "name": "Mansion_brick",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brick_baseColor.jpg",
+   "normal": "Textures/brick_normal_N.jpg",
+   "ms": "Textures/brick_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "Mansion_cement",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/cement_baseColor.jpg",
+   "normal": "Textures/cement_normal_N.jpg",
+   "ms": "Textures/cement_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "Mansion_tile",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/tile_baseColor.png",
+   "normal": "Textures/tile_normal_N.jpg",
+   "ms": "Textures/tile_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "Mansion.fbx",
+  "MansionInteriorShell.fbx"
+ ]
+}

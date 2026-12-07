@@ -1,0 +1,86 @@
+{
+ "asset": "PH_vintage_pocket_watch",
+ "materials": [
+  {
+   "name": "PH_vintage_pocket_watch_vintage_pocket_watch",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_pocket_watch_diff_1k.jpg",
+   "normal": "Textures/vintage_pocket_watch_nor_gl_1k_N.jpg",
+   "ms": "Textures/vintage_pocket_watch_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_vintage_pocket_watch_vintage_pocket_watch_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.054208770394325256,
+    0.054208770394325256,
+    0.054208770394325256,
+    0.25
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "PH_vintage_pocket_watch_vintage_pocket_watch_hands",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.0027674539014697075,
+    0.0027674539014697075,
+    0.0027674539014697075,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7181818187236786,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "vintage_pocket_watch.fbx"
+ ]
+}

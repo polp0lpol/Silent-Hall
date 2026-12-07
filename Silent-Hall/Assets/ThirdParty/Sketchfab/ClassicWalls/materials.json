@@ -1,0 +1,114 @@
+{
+ "asset": "ClassicWalls",
+ "materials": [
+  {
+   "name": "ClassicWalls_Wall",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4266734051382607,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Wall_baseColor.jpg",
+   "normal": "Textures/Wall_normal_N.jpg",
+   "ms": "Textures/Wall_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "ClassicWalls_metal",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.8,
+    0.446284,
+    0.128984,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.9856589406024384,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "ClassicWalls_wood_2",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5899725503300429,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wood_2_baseColor.jpg",
+   "normal": "Textures/wood_2_normal_N.jpg",
+   "ms": "Textures/wood_2_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "ClassicWalls_wood_2_001",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5899725503300429,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wood_2_baseColor.jpg",
+   "normal": "Textures/wood_2_normal_N.jpg",
+   "ms": "Textures/wood_2_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "ClassicCeiling.fbx",
+  "ClassicDoor.fbx",
+  "ClassicWallPanel.fbx"
+ ]
+}

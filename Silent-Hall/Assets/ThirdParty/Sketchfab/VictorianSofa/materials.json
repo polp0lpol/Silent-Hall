@@ -1,0 +1,60 @@
+{
+ "asset": "VictorianSofa",
+ "materials": [
+  {
+   "name": "VictorianSofa_Sofa",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Sofa_baseColor.jpg",
+   "normal": "Textures/Sofa_normal_N.jpg",
+   "ms": "Textures/Sofa_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  },
+  {
+   "name": "VictorianSofa_blanket",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.588235,
+    0.588235,
+    0.588235,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "VictorianSofa.fbx"
+ ]
+}

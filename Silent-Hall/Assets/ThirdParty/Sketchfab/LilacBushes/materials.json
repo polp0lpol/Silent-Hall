@@ -1,0 +1,221 @@
+{
+ "asset": "LilacBushes",
+ "materials": [
+  {
+   "name": "LilacBushes_Bark_mat",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Bark_mat_baseColor.jpg",
+   "normal": "Textures/Bark_mat_normal_N.jpg",
+   "ms": "Textures/Bark_mat_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Brunches_mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Brunches_mat_baseColor.png",
+   "normal": "Textures/Brunches_mat_normal_N.jpg",
+   "ms": "Textures/Brunches_mat_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_bush_1_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.0747055086351105,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_bush_1_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_bush_1_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_bush_1_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_bush_2_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.06304825520059221,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_bush_2_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_bush_2_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_bush_2_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_bush_3_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.05721962848333306,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_bush_3_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_bush_3_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_bush_3_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_single_tree_1_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.06887688191785135,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_single_tree_1_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_single_tree_1_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_single_tree_1_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_small_bush_1_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.06887688191785135,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_small_bush_1_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_small_bush_1_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_small_bush_1_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "LilacBushes_Lilac_small_bush_2_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.01,
+   "smoothness": 0.05721962848333306,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Lilac_small_bush_2_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Lilac_small_bush_2_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Lilac_small_bush_2_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "LilacBush1.fbx",
+  "LilacBush2.fbx",
+  "LilacBush3.fbx",
+  "LilacSmallBush1.fbx",
+  "LilacSmallBush2.fbx",
+  "LilacTree1.fbx"
+ ]
+}

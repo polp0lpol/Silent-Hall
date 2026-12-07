@@ -1,0 +1,34 @@
+{
+ "asset": "PH_painted_wooden_chair_01",
+ "materials": [
+  {
+   "name": "PH_painted_wooden_chair_01_painted_wooden_chair_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/painted_wooden_chair_01_diff_1k.jpg",
+   "normal": "Textures/painted_wooden_chair_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/painted_wooden_chair_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "painted_wooden_chair_01.fbx"
+ ]
+}

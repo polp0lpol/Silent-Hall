@@ -1,0 +1,60 @@
+{
+ "asset": "PH_wall_clock",
+ "materials": [
+  {
+   "name": "PH_wall_clock_wall_clock",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wall_clock_diff_1k.jpg",
+   "normal": "Textures/wall_clock_nor_gl_1k_N.jpg",
+   "ms": "Textures/wall_clock_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wall_clock_wall_clock_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    0.4000000059604645
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "ms": "Textures/wall_clock_glass_arm_1k_MS.png",
+   "hasAO": false,
+   "albedo": "",
+   "normal": "",
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "wall_clock.fbx"
+ ]
+}

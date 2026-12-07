@@ -1,0 +1,34 @@
+{
+ "asset": "PH_wooden_bookshelf_worn",
+ "materials": [
+  {
+   "name": "PH_wooden_bookshelf_worn_wooden_bookshelf_worn",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wooden_bookshelf_worn_diff_2k.jpg",
+   "normal": "Textures/wooden_bookshelf_worn_nor_gl_2k_N.jpg",
+   "ms": "Textures/wooden_bookshelf_worn_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "wooden_bookshelf_worn.fbx"
+ ]
+}

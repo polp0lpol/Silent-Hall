@@ -1,0 +1,34 @@
+{
+ "asset": "IronFence",
+ "materials": [
+  {
+   "name": "IronFence_Material_001",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.0160816,
+    0.0160816,
+    0.0160816,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "ms": "Textures/Material_001_metallicRoughness_MS.png",
+   "hasAO": false,
+   "albedo": "",
+   "normal": "",
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "IronFence.fbx"
+ ]
+}

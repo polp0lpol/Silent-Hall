@@ -1,0 +1,34 @@
+{
+ "asset": "PH_rock_moss_set_01",
+ "materials": [
+  {
+   "name": "PH_rock_moss_set_01_rock_moss_set_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/rock_moss_set_01_diff_2k.jpg",
+   "normal": "Textures/rock_moss_set_01_nor_gl_2k_N.jpg",
+   "ms": "Textures/rock_moss_set_01_rough_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "rock_moss_set_01.fbx"
+ ]
+}

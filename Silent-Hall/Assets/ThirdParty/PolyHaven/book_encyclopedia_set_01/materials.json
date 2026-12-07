@@ -1,0 +1,60 @@
+{
+ "asset": "PH_book_encyclopedia_set_01",
+ "materials": [
+  {
+   "name": "PH_book_encyclopedia_set_01_book_encyclopedia_set_01_cover",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/book_encyclopedia_set_01_cover_diff_1k.jpg",
+   "normal": "Textures/book_encyclopedia_set_01_cover_nor_gl_1k_N.jpg",
+   "ms": "Textures/book_encyclopedia_set_01_cover_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_book_encyclopedia_set_01_book_encyclopedia_set_01_paper",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/book_encyclopedia_set_01_paper_diff_1k.jpg",
+   "normal": "Textures/book_encyclopedia_set_01_paper_nor_gl_1k_N.jpg",
+   "ms": "Textures/book_encyclopedia_set_01_paper_roughness_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "book_encyclopedia_set_01.fbx"
+ ]
+}

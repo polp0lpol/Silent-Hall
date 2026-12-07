@@ -1,0 +1,86 @@
+{
+ "asset": "Fireplace",
+ "materials": [
+  {
+   "name": "Fireplace_fire",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/fire_baseColor.png",
+   "ms": "Textures/fire_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": "Textures/fire_emissive_E.jpg",
+   "normal": ""
+  },
+  {
+   "name": "Fireplace_material",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/material_baseColor.jpg",
+   "normal": "Textures/material_normal_N.jpg",
+   "ms": "Textures/material_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "Fireplace_material_1",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/material_1_baseColor.jpg",
+   "normal": "Textures/material_1_normal_N.jpg",
+   "ms": "Textures/material_1_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": "Textures/material_1_emissive_E.jpg"
+  }
+ ],
+ "fbx": [
+  "Fireplace.fbx"
+ ]
+}

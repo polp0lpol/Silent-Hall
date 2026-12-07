@@ -1,0 +1,34 @@
+{
+ "asset": "PH_vintage_wooden_drawer_01",
+ "materials": [
+  {
+   "name": "PH_vintage_wooden_drawer_01_vintage_wooden_drawer_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_wooden_drawer_01_diff_1k.jpg",
+   "normal": "Textures/vintage_wooden_drawer_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/vintage_wooden_drawer_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "vintage_wooden_drawer_01.fbx"
+ ]
+}
