@@ -1,0 +1,60 @@
+{
+ "asset": "PH_magnifying_glass_01",
+ "materials": [
+  {
+   "name": "PH_magnifying_glass_01_magnifying_glass_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/magnifying_glass_01_diff_1k.jpg",
+   "normal": "Textures/magnifying_glass_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/magnifying_glass_01_rough_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_magnifying_glass_01_magnifying_glass_01_lense",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 1.0,
+   "color": [
+    0.7164804339408875,
+    0.8000000715255737,
+    0.7935186624526978,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "normal": "Textures/magnifying_glass_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/magnifying_glass_01_arm_1k_MS.png",
+   "hasAO": false,
+   "albedo": "",
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "magnifying_glass_01.fbx"
+ ]
+}

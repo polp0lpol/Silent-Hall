@@ -1,0 +1,320 @@
+{
+ "asset": "PH_wine_bottles_01",
+ "materials": [
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_clearwater",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 0.4000000059604645,
+   "albedo": "Textures/wine_bottles_01_label_clearwater_crystals_01_diff_1k.png",
+   "normal": "Textures/wine_bottles_01_paper_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_label_clearwater_crystals_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_ftero_vinea_01",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 0.4000000059604645,
+   "albedo": "Textures/wine_bottles_01_label_ftero_vinea_02_diff_1k.png",
+   "normal": "Textures/wine_bottles_01_paper_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_label_ftero_vinea_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_ftero_vinea_02",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 0.4000000059604645,
+   "albedo": "Textures/wine_bottles_01_label_ftero_vinea_01_diff_1k.png",
+   "normal": "Textures/wine_bottles_01_paper_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_label_ftero_vinea_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_glass_clear",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wine_bottles_01_diff_1k.jpg",
+   "normal": "Textures/wine_bottles_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_glass_green",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wine_bottles_01_diff_1k.jpg",
+   "normal": "Textures/wine_bottles_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_glass_orange",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wine_bottles_01_diff_1k.jpg",
+   "normal": "Textures/wine_bottles_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_glass_yellow",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wine_bottles_01_diff_1k.jpg",
+   "normal": "Textures/wine_bottles_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_intertwine",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 0.4000000059604645,
+   "albedo": "Textures/wine_bottles_01_label_intertwine_01_diff_1k.png",
+   "normal": "Textures/wine_bottles_01_paper_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_label_intertwine_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_seal_cork",
+   "alphaMode": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wine_bottles_01_diff_1k.png",
+   "normal": "Textures/wine_bottles_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/wine_bottles_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_wine_clear",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    0.9324522614479065,
+    0.7874122262001038,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7948717772960663,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_wine_light_red",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    1.0,
+    0.08782617002725601,
+    0.04163853079080582,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8717948496341705,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "PH_wine_bottles_01_wine_bottles_01_wine_red",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    0.5224650502204895,
+    0.04925941303372383,
+    0.024301469326019287,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8717948496341705,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "wine_bottles_01.fbx"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "asset": "Curtains",
+ "materials": [
+  {
+   "name": "Curtains_curtains_cloth",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/curtains_cloth_baseColor.jpg",
+   "normal": "Textures/curtains_cloth_normal_N.jpg",
+   "ms": "Textures/curtains_cloth_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  },
+  {
+   "name": "Curtains_curtains_wood",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/curtains_wood_baseColor.jpg",
+   "normal": "Textures/curtains_wood_normal_N.jpg",
+   "ms": "Textures/curtains_wood_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "Curtain.fbx"
+ ]
+}

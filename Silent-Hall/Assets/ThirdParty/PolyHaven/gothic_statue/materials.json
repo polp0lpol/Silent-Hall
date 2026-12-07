@@ -1,0 +1,34 @@
+{
+ "asset": "PH_gothic_statue",
+ "materials": [
+  {
+   "name": "PH_gothic_statue_gothic_statue",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/gothic_statue_diff_2k.jpg",
+   "normal": "Textures/gothic_statue_nor_gl_2k_N.jpg",
+   "ms": "Textures/gothic_statue_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "gothic_statue.fbx"
+ ]
+}

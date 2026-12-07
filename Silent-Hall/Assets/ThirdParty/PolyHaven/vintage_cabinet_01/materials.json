@@ -1,0 +1,86 @@
+{
+ "asset": "PH_vintage_cabinet_01",
+ "materials": [
+  {
+   "name": "PH_vintage_cabinet_01_vintage_cabinet_01_a",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_cabinet_01_a_diff_2k.jpg",
+   "normal": "Textures/vintage_cabinet_01_a_nor_gl_2k_N.jpg",
+   "ms": "Textures/vintage_cabinet_01_a_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_vintage_cabinet_01_vintage_cabinet_01_b",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_cabinet_01_b_diff_2k.jpg",
+   "normal": "Textures/vintage_cabinet_01_b_nor_gl_2k_N.jpg",
+   "ms": "Textures/vintage_cabinet_01_b_rough_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_vintage_cabinet_01_vintage_cabinet_01_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.029999999329447746,
+    0.029999999329447746,
+    0.029999999329447746,
+    0.30000001192092896
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "normal": "Textures/vintage_cabinet_01_a_nor_gl_2k_N.jpg",
+   "ms": "Textures/vintage_cabinet_01_a_rough_2k_MS.png",
+   "hasAO": false,
+   "albedo": "",
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "vintage_cabinet_01.fbx"
+ ]
+}

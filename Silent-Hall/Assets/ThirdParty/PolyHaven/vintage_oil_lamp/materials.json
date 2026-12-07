@@ -1,0 +1,86 @@
+{
+ "asset": "PH_vintage_oil_lamp",
+ "materials": [
+  {
+   "name": "PH_vintage_oil_lamp_vintage_oil_lamp",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_oil_lamp_diff_1k.jpg",
+   "normal": "Textures/vintage_oil_lamp_nor_gl_1k_N.jpg",
+   "ms": "Textures/vintage_oil_lamp_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_vintage_oil_lamp_vintage_oil_lamp_flame",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_oil_lamp_flame_diff_1k.png",
+   "emissionMap": "Textures/vintage_oil_lamp_flame_diff_1k_E.jpg",
+   "normal": "",
+   "ms": "",
+   "hasAO": false
+  },
+  {
+   "name": "PH_vintage_oil_lamp_vintage_oil_lamp_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_oil_lamp_glass_diff_1k.png",
+   "normal": "Textures/vintage_oil_lamp_glass_nor_gl_1k_N.jpg",
+   "ms": "Textures/vintage_oil_lamp_glass_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "vintage_oil_lamp.fbx"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "asset": "PH_Chandelier_01",
+ "materials": [
+  {
+   "name": "PH_Chandelier_01_basecolor_classic_chandelier_1",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Chandelier_01_diff_2k.jpg",
+   "normal": "Textures/Chandelier_01_nor_gl_2k_N.jpg",
+   "ms": "Textures/Chandelier_01_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_Chandelier_01_lamps_classic_chandelier_1",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6772727370262146,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "Chandelier_01.fbx"
+ ]
+}

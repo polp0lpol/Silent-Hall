@@ -1,0 +1,34 @@
+{
+ "asset": "PH_old_bed_frame",
+ "materials": [
+  {
+   "name": "PH_old_bed_frame_old_bed_frame",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/old_bed_frame_diff_1k.jpg",
+   "normal": "Textures/old_bed_frame_nor_gl_1k_N.jpg",
+   "ms": "Textures/old_bed_frame_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "old_bed_frame.fbx"
+ ]
+}

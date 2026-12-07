@@ -1,0 +1,34 @@
+{
+ "asset": "WallGasLamp",
+ "materials": [
+  {
+   "name": "WallGasLamp_RustyWallLamp",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 1.0,
+   "color": [
+    0.42808864491572235,
+    0.34450904290973833,
+    0.0021139505094938935,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/RustyWallLamp_baseColor.png",
+   "normal": "Textures/RustyWallLamp_normal_N.jpg",
+   "ms": "Textures/RustyWallLamp_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "WallGasLamp.fbx"
+ ]
+}

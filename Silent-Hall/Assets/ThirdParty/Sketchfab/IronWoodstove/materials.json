@@ -1,0 +1,34 @@
+{
+ "asset": "Woodstove",
+ "materials": [
+  {
+   "name": "Woodstove_lambert1",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/lambert1_baseColor.jpg",
+   "normal": "Textures/lambert1_normal_N.jpg",
+   "ms": "Textures/lambert1_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "Woodstove.fbx"
+ ]
+}

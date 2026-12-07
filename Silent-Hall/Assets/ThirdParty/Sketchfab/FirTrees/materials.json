@@ -1,0 +1,302 @@
+{
+ "asset": "FirTrees",
+ "materials": [
+  {
+   "name": "FirTrees_Bark_Mat",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.027685976906980946,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Bark_Mat_baseColor.jpg",
+   "normal": "Textures/Bark_Mat_normal_N.jpg",
+   "ms": "Textures/Bark_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Brunches_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Brunches_Mat_baseColor.png",
+   "normal": "Textures/Brunches_Mat_normal_N.jpg",
+   "ms": "Textures/Brunches_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_1_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_1_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_1_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_1_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_2_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8091124750097629,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_2_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_2_Billboard_Mat_normal_N.jpg",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "FirTrees_Christmas_tree_3_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_3_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_3_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_3_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_4_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_4_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_4_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_4_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_5_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_5_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_5_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_5_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_6_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_6_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_6_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_6_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_7_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_7_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_7_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_7_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_8_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_8_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_8_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_8_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "FirTrees_Christmas_tree_9_Billboard_Mat",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Christmas_tree_9_Billboard_Mat_baseColor.png",
+   "normal": "Textures/Christmas_tree_9_Billboard_Mat_normal_N.jpg",
+   "ms": "Textures/Christmas_tree_9_Billboard_Mat_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "FirTree1.fbx",
+  "FirTree2.fbx",
+  "FirTree3.fbx",
+  "FirTree4.fbx",
+  "FirTree5.fbx",
+  "FirTree6.fbx",
+  "FirTree7.fbx",
+  "FirTree8.fbx",
+  "FirTree9.fbx"
+ ]
+}

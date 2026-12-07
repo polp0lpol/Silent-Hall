@@ -1,0 +1,34 @@
+{
+ "asset": "KitchenSink",
+ "materials": [
+  {
+   "name": "KitchenSink_Pilalambert1SG",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Pilalambert1SG_baseColor.jpg",
+   "normal": "Textures/Pilalambert1SG_normal_N.jpg",
+   "ms": "Textures/Pilalambert1SG_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "KitchenSink.fbx"
+ ]
+}

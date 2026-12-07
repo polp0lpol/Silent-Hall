@@ -1,0 +1,34 @@
+{
+ "asset": "PH_vintage_day_bed",
+ "materials": [
+  {
+   "name": "PH_vintage_day_bed_vintage_day_bed",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/vintage_day_bed_diff_1k.jpg",
+   "normal": "Textures/vintage_day_bed_nor_gl_1k_N.jpg",
+   "ms": "Textures/vintage_day_bed_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "vintage_day_bed.fbx"
+ ]
+}

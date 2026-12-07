@@ -1,0 +1,34 @@
+{
+ "asset": "PH_wooden_candlestick",
+ "materials": [
+  {
+   "name": "PH_wooden_candlestick_wooden_candlestick",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/wooden_candlestick_diff_1k.jpg",
+   "normal": "Textures/wooden_candlestick_nor_gl_1k_N.jpg",
+   "ms": "Textures/wooden_candlestick_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "wooden_candlestick.fbx"
+ ]
+}

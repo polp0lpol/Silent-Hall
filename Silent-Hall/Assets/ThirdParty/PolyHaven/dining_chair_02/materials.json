@@ -1,0 +1,34 @@
+{
+ "asset": "PH_dining_chair_02",
+ "materials": [
+  {
+   "name": "PH_dining_chair_02_dining_chair_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/dining_chair_02_diff_1k.jpg",
+   "normal": "Textures/dining_chair_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/dining_chair_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "dining_chair_02.fbx"
+ ]
+}

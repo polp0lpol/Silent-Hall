@@ -1,0 +1,61 @@
+{
+ "asset": "HallwayKit",
+ "materials": [
+  {
+   "name": "HallwayKit_Fabric_Patterns",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Fabric_Patterns_baseColor.jpg",
+   "normal": "Textures/Fabric_Patterns_normal_N.jpg",
+   "ms": "Textures/Fabric_Patterns_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "HallwayKit_Floor",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/Floor_baseColor.jpg",
+   "normal": "Textures/Floor_normal_N.jpg",
+   "ms": "Textures/Floor_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "HallwayFloor.fbx",
+  "HallwayRunner.fbx"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "asset": "WoodenStairs",
+ "materials": [
+  {
+   "name": "WoodenStairs_M_Stairs",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/M_Stairs_baseColor.jpg",
+   "normal": "Textures/M_Stairs_normal_N.jpg",
+   "ms": "Textures/M_Stairs_metallicRoughness_MS.png",
+   "hasAO": true,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "StairFlight.fbx"
+ ]
+}

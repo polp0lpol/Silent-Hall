@@ -1,0 +1,34 @@
+{
+ "asset": "PH_carved_wooden_plate",
+ "materials": [
+  {
+   "name": "PH_carved_wooden_plate_carved_wooden_plate",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/carved_wooden_plate_diff_1k.jpg",
+   "normal": "Textures/carved_wooden_plate_nor_gl_1k_N.jpg",
+   "ms": "Textures/carved_wooden_plate_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "carved_wooden_plate.fbx"
+ ]
+}

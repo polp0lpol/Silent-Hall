@@ -1,0 +1,138 @@
+{
+ "asset": "PH_brass_candleholders",
+ "materials": [
+  {
+   "name": "PH_brass_candleholders_brass_candleholders_01",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_candleholders_01_diff_1k.jpg",
+   "normal": "Textures/brass_candleholders_01_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_candleholders_01_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_candleholders_brass_candleholders_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_candleholders_02_diff_1k.jpg",
+   "normal": "Textures/brass_candleholders_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_candleholders_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_candleholders_brass_candleholders_03",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_candleholders_03_diff_1k.jpg",
+   "normal": "Textures/brass_candleholders_03_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_candleholders_03_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_candleholders_brass_candleholders_candles",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_candleholders_candles_diff_1k.jpg",
+   "normal": "Textures/brass_candleholders_candles_nor_gl_1k_N.jpg",
+   "ms": "Textures/brass_candleholders_candles_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_brass_candleholders_brass_candleholders_flame",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/brass_candleholders_flame_diff_1k.png",
+   "emissionMap": "Textures/brass_candleholders_flame_diff_1k_E.jpg",
+   "normal": "",
+   "ms": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "brass_candleholders.fbx"
+ ]
+}

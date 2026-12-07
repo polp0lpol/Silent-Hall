@@ -1,0 +1,34 @@
+{
+ "asset": "PH_dead_tree_trunk",
+ "materials": [
+  {
+   "name": "PH_dead_tree_trunk_dead_tree_trunk",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/dead_tree_trunk_diff_2k.jpg",
+   "normal": "Textures/dead_tree_trunk_nor_gl_2k_N.jpg",
+   "ms": "Textures/dead_tree_trunk_arm_2k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "dead_tree_trunk.fbx"
+ ]
+}

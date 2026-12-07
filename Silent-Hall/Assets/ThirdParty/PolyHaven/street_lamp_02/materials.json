@@ -1,0 +1,86 @@
+{
+ "asset": "PH_street_lamp_02",
+ "materials": [
+  {
+   "name": "PH_street_lamp_02_street_lamp_02",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/street_lamp_02_diff_1k.jpg",
+   "normal": "Textures/street_lamp_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/street_lamp_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_street_lamp_02_street_lamp_02_bulb",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/street_lamp_02_diff_1k.jpg",
+   "normal": "Textures/street_lamp_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/street_lamp_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  },
+  {
+   "name": "PH_street_lamp_02_street_lamp_02_glass",
+   "alphaMode": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/street_lamp_02_diff_1k.png",
+   "normal": "Textures/street_lamp_02_nor_gl_1k_N.jpg",
+   "ms": "Textures/street_lamp_02_arm_1k_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "street_lamp_02.fbx"
+ ]
+}
