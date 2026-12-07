@@ -1,0 +1,89 @@
+{
+ "asset": "DeadFirs",
+ "materials": [
+  {
+   "name": "DeadFirs_nature_bark_fir_02_m_0001_jpg",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.2175050593568155,
+   "smoothness": 0.2553320262014791,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/nature_bark_fir_02_m_0001_jpg_baseColor.jpg",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "DeadFirs_nature_bark_fir_05_m_0001_jpg",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.23641854277914726,
+   "smoothness": 0.318376970942585,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/nature_bark_fir_05_m_0001_jpg_baseColor.jpg",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  },
+  {
+   "name": "DeadFirs_nature_bark_fir_07_m_0001_jpg",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.2175050593568155,
+   "smoothness": 0.37511742120958036,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/nature_bark_fir_07_m_0001_jpg_baseColor.jpg",
+   "normal": "",
+   "ms": "",
+   "emissionMap": "",
+   "hasAO": false
+  }
+ ],
+ "fbx": [
+  "DeadFir1.fbx",
+  "DeadFir2.fbx",
+  "DeadFir3.fbx",
+  "DeadFir4.fbx"
+ ]
+}

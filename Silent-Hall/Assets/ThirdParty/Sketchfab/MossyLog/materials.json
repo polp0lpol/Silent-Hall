@@ -1,0 +1,34 @@
+{
+ "asset": "MossyLog",
+ "materials": [
+  {
+   "name": "MossyLog_ForestLogMedium_1",
+   "alphaMode": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "transmission": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "normalScale": 1.0,
+   "albedo": "Textures/ForestLogMedium_1_baseColor.jpg",
+   "normal": "Textures/ForestLogMedium_1_normal_N.jpg",
+   "ms": "Textures/ForestLogMedium_1_metallicRoughness_MS.png",
+   "hasAO": false,
+   "emissionMap": ""
+  }
+ ],
+ "fbx": [
+  "MossyLog.fbx"
+ ]
+}
