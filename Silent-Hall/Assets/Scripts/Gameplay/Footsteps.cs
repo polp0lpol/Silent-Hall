@@ -12,6 +12,7 @@ namespace SilentHall.Gameplay
         public AudioSource source;
         public AudioClip earth, gravel, wood, carpet;
         public float volume = 0.55f;
+        public float runPitch = 1.45f;
         [Tooltip("Terrain layer indices that count as gravel / paving.")]
         public int[] gravelTerrainLayers = new int[0];
 
@@ -66,7 +67,15 @@ namespace SilentHall.Gameplay
                     source.Play();
             }
             source.volume = volume * m_Fade;
-            source.pitch = Mathf.Lerp(0.85f, 1.05f, Mathf.Clamp01(m_Fps.HorizontalSpeed / Mathf.Max(0.1f, m_Fps.walkSpeed)));
+            float walkBlend = Mathf.Clamp01(
+            m_Fps.HorizontalSpeed / Mathf.Max(0.1f, m_Fps.walkSpeed));
+
+            float runBlend = Mathf.InverseLerp(
+                m_Fps.walkSpeed, m_Fps.runSpeed, m_Fps.HorizontalSpeed);
+
+            float walkPitch = Mathf.Lerp(0.85f, 1.05f, walkBlend);
+
+            source.pitch = Mathf.Lerp(walkPitch, runPitch, runBlend);
         }
 
         AudioClip ClipFor(SurfaceKind k)
