@@ -15,6 +15,7 @@ namespace SilentHall.Gameplay
 
         [Header("Movement")]
         public float walkSpeed = 2.9f;
+        public float runSpeed = 5f;
         public float acceleration = 14f;
         public float airControl = 0.35f;
         public float jumpHeight = 0.85f;
@@ -27,6 +28,21 @@ namespace SilentHall.Gameplay
         [Header("Head bob")]
         public float bobAmplitude = 0.028f;
         public float bobFrequency = 1.75f;
+
+        public float runBobAmplitudeMultiplier = 1.6f;
+        public float runBobFrequencyMultiplier = 1.45f;
+
+        public float walkRoll = 0.5f;
+        public float runRoll = 1.6f;
+
+        public float walkPitch = 0.3f;
+        public float runPitch = 0.8f;
+
+        public float bobSmoothness = 6f;
+        public float bobReturnSmoothness = 4.5f;
+
+        [Header("Sprint FOV")]
+        public float sprintFovIncrease = 4f;
 
         static int s_BlockCount;
 
@@ -44,6 +60,11 @@ namespace SilentHall.Gameplay
         float m_Yaw, m_Pitch;
         float m_BobPhase;
         Vector3 m_CameraRest;
+        float m_BobWeight;
+        float m_BobRunBlend;
+
+        Camera m_ViewCamera;
+        float m_BaseFov;
 
         void Awake()
         {
@@ -53,6 +74,11 @@ namespace SilentHall.Gameplay
                 cameraPivot = Camera.main.transform;
             m_CameraRest = cameraPivot != null ? cameraPivot.localPosition : Vector3.zero;
             m_Yaw = transform.eulerAngles.y;
+            if (cameraPivot != null)
+                m_ViewCamera = cameraPivot.GetComponentInChildren<Camera>();
+
+            if (m_ViewCamera != null)
+                m_BaseFov = m_ViewCamera.fieldOfView;
         }
 
         void OnEnable()
@@ -89,7 +115,9 @@ namespace SilentHall.Gameplay
             }
 
             IsGrounded = m_Controller.isGrounded;
-            Vector3 wish = (transform.right * input.x + transform.forward * input.y) * walkSpeed;
+            bool isRunning = !blocked && Input.GetKey(KeyCode.LeftShift);
+            float speed = isRunning ? runSpeed : walkSpeed;
+            Vector3 wish = (transform.right * input.x + transform.forward * input.y) * speed;
             Vector3 horizontal = new Vector3(m_Velocity.x, 0f, m_Velocity.z);
             float accel = IsGrounded ? acceleration : acceleration * airControl;
             horizontal = Vector3.MoveTowards(horizontal, wish, accel * dt);
@@ -112,18 +140,91 @@ namespace SilentHall.Gameplay
             UpdateHeadBob(dt);
         }
 
+
         void UpdateHeadBob(float dt)
         {
             if (cameraPivot == null)
                 return;
-            float speed01 = IsGrounded ? Mathf.Clamp01(HorizontalSpeed / Mathf.Max(0.01f, walkSpeed)) : 0f;
-            if (speed01 > 0.05f)
-                m_BobPhase += dt * bobFrequency * Mathf.PI * 2f * Mathf.Lerp(0.6f, 1f, speed01);
-            Vector3 target = m_CameraRest + new Vector3(
-                Mathf.Cos(m_BobPhase * 0.5f) * bobAmplitude * 0.6f * speed01,
-                Mathf.Sin(m_BobPhase) * bobAmplitude * speed01, 0f);
-            cameraPivot.localPosition = Vector3.Lerp(cameraPivot.localPosition, target, 1f - Mathf.Exp(-12f * dt));
+
+            float speed01 = Mathf.Clamp01(
+                HorizontalSpeed / Mathf.Max(0.01f, walkSpeed));
+
+            float targetWeight = IsGrounded ? speed01 : 0f;
+
+            float targetRunBlend = Mathf.InverseLerp(
+                walkSpeed, runSpeed, HorizontalSpeed);
+
+            // Smooth acceleration and return
+            float smooth = 1f - Mathf.Exp(-bobSmoothness * dt);
+            float returnSmooth = 1f - Mathf.Exp(-bobReturnSmoothness * dt);
+
+            m_BobWeight = Mathf.Lerp(
+                m_BobWeight,
+                targetWeight,
+                targetWeight < m_BobWeight ? returnSmooth : smooth);
+
+            m_BobRunBlend = Mathf.Lerp(
+                m_BobRunBlend,
+                targetRunBlend,
+                targetRunBlend < m_BobRunBlend ? returnSmooth : smooth);
+
+            float amplitude = bobAmplitude * Mathf.Lerp(
+                1f, runBobAmplitudeMultiplier, m_BobRunBlend);
+
+            float frequency = bobFrequency * Mathf.Lerp(
+                1f, runBobFrequencyMultiplier, m_BobRunBlend);
+
+            if (m_BobWeight > 0.01f)
+            {
+                m_BobPhase += dt * frequency * Mathf.PI * 2f
+                    * Mathf.Lerp(0.6f, 1f, speed01);
+            }
+
+            float phase = m_BobPhase;
+            float stride = phase * 0.5f;
+
+            // Camera position
+            float side = Mathf.Sin(stride) * amplitude * 0.85f;
+
+            float vertical = (
+                Mathf.Sin(phase) * 0.8f +
+                Mathf.Sin(phase * 2f) * 0.2f
+            ) * amplitude;
+
+            float forward = Mathf.Cos(phase) * amplitude * 0.4f;
+
+            Vector3 offset = new Vector3(side, vertical, forward);
+
+            cameraPivot.localPosition =
+                m_CameraRest + offset * m_BobWeight;
+
+            // Camera rotation
+            float roll = -Mathf.Sin(stride) *
+                Mathf.Lerp(walkRoll, runRoll, m_BobRunBlend);
+
+            float pitch = Mathf.Cos(phase) *
+                Mathf.Lerp(walkPitch, runPitch, m_BobRunBlend);
+
+            float yaw = Mathf.Cos(stride) *
+                Mathf.Lerp(0.1f, 0.2f, m_BobRunBlend);
+
+            Quaternion lookRotation = Quaternion.Euler(m_Pitch, 0f, 0f);
+
+            Quaternion bobRotation = Quaternion.Euler(
+                pitch * m_BobWeight,
+                yaw * m_BobWeight,
+                roll * m_BobWeight);
+
+            cameraPivot.localRotation = lookRotation * bobRotation;
+
+            // Dynamic sprint FOV
+            if (m_ViewCamera != null)
+            {
+                m_ViewCamera.fieldOfView =
+                    m_BaseFov + sprintFovIncrease * m_BobRunBlend;
+            }
         }
+
 
         /// <summary>Teleport helper used by the spawn logic (CharacterController must be disabled to move).</summary>
         public void Teleport(Vector3 position, float yaw)
