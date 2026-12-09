@@ -28,6 +28,8 @@ namespace SilentHall.EditorTools
 
             // ground: the trough follows the shortened path, the cut-off part is plain forest floor again
             WriteHeights(data);
+            // surface: forest floor, dirt path, avenue gravel, paving (the saved splat map was all lawn, see BuildTerrain)
+            WriteSurface(data);
 
             // trees and grass with the prototypes already on the terrain
             var protos = data.treePrototypes;
@@ -44,7 +46,7 @@ namespace SilentHall.EditorTools
             PlaceTrees(data, firIdx, deadIdx);
             PaintGrassMaps(data);
             EditorUtility.SetDirty(data);
-            sb.AppendLine($"terrain: heights and grass rewritten, trees {treesBefore} -> {data.treeInstanceCount}");
+            sb.AppendLine($"terrain: heights, splat maps and grass rewritten, trees {treesBefore} -> {data.treeInstanceCount}");
 
             // props along the path and the invisible walls
             var forest = scene.GetRootGameObjects().First(g => g.name == "Forest").transform;

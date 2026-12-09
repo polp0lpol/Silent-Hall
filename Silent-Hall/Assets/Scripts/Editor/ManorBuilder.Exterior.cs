@@ -165,13 +165,15 @@ namespace SilentHall.EditorTools
             };
             data.terrainLayers = layers;
             data.alphamapResolution = 512;
-            WriteSurface(data);
 
             EnsureDir("Assets/Scenes/Game");
             string dpath = "Assets/Scenes/Game/GameTerrain.asset";
             var old = AssetDatabase.LoadAssetAtPath<TerrainData>(dpath);
             if (old != null) AssetDatabase.DeleteAsset(dpath);
             AssetDatabase.CreateAsset(data, dpath);
+            // after CreateAsset: it resets the splat maps of a new TerrainData to the first layer, so weights written
+            // before it were lost (the whole terrain was saved as lawn)
+            WriteSurface(data);
 
             var go = Terrain.CreateTerrainGameObject(data);
             go.name = "Terrain";
@@ -265,15 +267,22 @@ namespace SilentHall.EditorTools
             }
             else
             {
-                w[1] = 1f;
-                w[5] = Mathf.Clamp01((n - 0.45f) * 2.5f);
+                // mossy forest floor with stony patches; the patches are kept off the path so its edge reads clearly
                 float d = s_Path != null ? PathDistance(x, z, out _) : 99f;
-                float p = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((d - PathHalfWidth + 0.3f) / 1.3f));
-                if (p > 0f)
+                w[1] = 1f;
+                w[5] = Mathf.Clamp01((n - 0.45f) * 2.5f) * Mathf.Clamp01((d - 3f) / 3f);
+                // the trodden path: stony earth and gravel in the middle, leafy dirt along the edges. The gravel share grows
+                // over the last 9 m before the fence, so the path runs into the gravel avenue at the gate without a seam.
+                float core = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((d - PathHalfWidth + 0.35f) / 0.9f));
+                float edge = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((d - PathHalfWidth - 0.35f) / 1.0f));
+                if (edge > 0f)
                 {
-                    for (int k = 0; k < 6; k++) w[k] *= 1f - p;
-                    w[2] += p;
-                    w[5] += p * 0.25f * n2;
+                    float gate = Mathf.Clamp01(1f - (z - GardenZ1) / 9f);
+                    float gravel = Mathf.Lerp(0.55f + 0.25f * n2, 1f, gate * gate);
+                    for (int k = 0; k < 6; k++) w[k] *= 1f - edge;
+                    w[2] += edge - core;
+                    w[5] += core * (1f - gravel);
+                    w[3] += core * gravel;
                 }
             }
             float sum = w.Sum();
@@ -453,8 +462,9 @@ namespace SilentHall.EditorTools
                 {
                     float dp = s_Path != null ? PathDistance(x, z, out _) : 99f;
                     if (dp > 22f && GardenDistance(x, z) > 16f) continue;
-                    if (dp < PathHalfWidth - 0.35f) continue;
-                    if (dp < PathHalfWidth + 0.8f) { maps[1][j, i] = n > 0.5f ? 1 : 0; maps[3][j, i] = n > 0.4f ? 1 : 0; continue; }
+                    // the trodden part of the path stays clear, short and patchy grass frames its edges
+                    if (dp < PathHalfWidth + 0.1f) continue;
+                    if (dp < PathHalfWidth + 0.8f) { maps[1][j, i] = n > 0.5f ? 1 : 0; maps[3][j, i] = n > 0.55f ? 1 : 0; continue; }
                     maps[2][j, i] = n > 0.45f ? 1 : 0;
                     maps[1][j, i] = n > 0.65f ? 1 : 0;
                     maps[3][j, i] = n > 0.72f ? 1 : 0;
