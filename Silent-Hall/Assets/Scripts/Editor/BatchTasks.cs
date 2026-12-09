@@ -90,7 +90,7 @@ namespace SilentHall.EditorTools
             return sb.ToString();
         }
 
-        static void Guarded(Func<string> task)
+        internal static void Guarded(Func<string> task)
         {
             try
             {
@@ -128,7 +128,8 @@ namespace SilentHall.EditorTools
 
         public static void DarkenHouse() => Guarded(ManorBuilder.DarkenHouse);
 
-        /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project).</summary>
+        /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project);
+        /// <c>-shFrameTiming 1</c> turns on Frame Timing Stats for that build.</summary>
         public static void BuildPlayer()
         {
             Guarded(() =>
@@ -142,7 +143,12 @@ namespace SilentHall.EditorTools
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.None
                 };
-                var report = BuildPipeline.BuildPlayer(opts);
+                // -shFrameTiming: CPU/GPU frame times for Diagnostics.PerfProbe, for this build only
+                bool timing = PlayerSettings.enableFrameTimingStats;
+                if (Arg("-shFrameTiming") != null) PlayerSettings.enableFrameTimingStats = true;
+                UnityEditor.Build.Reporting.BuildReport report;
+                try { report = BuildPipeline.BuildPlayer(opts); }
+                finally { PlayerSettings.enableFrameTimingStats = timing; }
                 var s = report.summary;
                 var sb = new StringBuilder();
                 sb.AppendLine($"Build {s.result}: {string.Join(", ", scenes)} -> {s.outputPath}");
@@ -730,8 +736,14 @@ namespace SilentHall.EditorTools
                     l.type = LightType.Point; l.range = 12f; l.intensity = 3f; l.shadows = LightShadows.None; l.renderMode = LightRenderMode.ForcePixel;
                     PreviewRenderer.FollowLight = l;
                 }
+                float savedShadowDistance = QualitySettings.shadowDistance;
+                if (Arg("-shShadowDistance") != null)   // diagnostic, restored below (QualitySettings would be saved on exit)
+                    QualitySettings.shadowDistance = float.Parse(Arg("-shShadowDistance"), System.Globalization.CultureInfo.InvariantCulture);
+                if (Arg("-shMoonShadows") == "0" && RenderSettings.sun != null)
+                    RenderSettings.sun.shadows = LightShadows.None;   // diagnostic: baked shadowmask only (scene is not saved)
                 Physics.SyncTransforms();
-                PreviewRenderer.RenderViews(Arg("-shArgs"), Arg("-shOut"), int.Parse(Arg("-shW", "960")), int.Parse(Arg("-shH", "540")));
+                try { PreviewRenderer.RenderViews(Arg("-shArgs"), Arg("-shOut"), int.Parse(Arg("-shW", "960")), int.Parse(Arg("-shH", "540"))); }
+                finally { QualitySettings.shadowDistance = savedShadowDistance; }
                 return "rendered";
             });
         }
