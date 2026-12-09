@@ -98,6 +98,7 @@ namespace SilentHall.EditorTools
             gb.player = fps;
             gb.spawnPoint = spawn.transform;
 
+            log.AppendLine(ScaleHouseLamps(HouseLampScale));
             SetupLightingSettings();
             ApplyQuality();
 

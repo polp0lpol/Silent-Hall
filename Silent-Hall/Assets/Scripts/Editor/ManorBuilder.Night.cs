@@ -80,6 +80,45 @@ namespace SilentHall.EditorTools
         }
 
         /// <summary>Applies the night look to the saved Game scene (hand edits kept) and rebakes lighting.</summary>
+        /// <summary>
+        /// The lamps inside the house burn low: a warm glow at each fixture, while the rooms between them stay dark
+        /// enough that the flashlight is needed to make things out (the builder's lamp values are multiplied by this).
+        /// </summary>
+        public const float HouseLampScale = 0.3f;
+
+        static bool InHouse(Vector3 p) =>
+            Mathf.Abs(p.x) < XOut && p.z > ZBack - 0.05f && p.z < ZFrontProj + 0.05f && p.y > GroundY - 0.5f;
+
+        /// <summary>Multiplies the intensity of the point and spot lights inside the house (not the player's flashlight).</summary>
+        static string ScaleHouseLamps(float factor)
+        {
+            int n = 0;
+            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (l.type == LightType.Directional || l.GetComponentInParent<FirstPersonController>() != null || !InHouse(l.transform.position))
+                    continue;
+                l.intensity *= factor;
+                EditorUtility.SetDirty(l);
+                n++;
+            }
+            return $"house lamps: {n} lights x {factor}";
+        }
+
+        /// <summary>
+        /// Dims the house lamps of the saved Game scene by -shArgs (default HouseLampScale, relative to the current values,
+        /// so run it once on a scene with the old lamps) and rebakes.
+        /// </summary>
+        public static string DarkenHouse()
+        {
+            float factor = float.Parse(BatchTasks.Arg("-shArgs", HouseLampScale.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                System.Globalization.CultureInfo.InvariantCulture);
+            var scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+            string log = ScaleHouseLamps(factor);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            return log + System.Environment.NewLine + Bake();
+        }
+
         public static string ApplyNightLighting()
         {
             var sb = new StringBuilder();
