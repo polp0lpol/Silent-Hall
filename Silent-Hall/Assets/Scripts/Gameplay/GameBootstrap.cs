@@ -10,6 +10,8 @@ namespace SilentHall.Gameplay
     {
         public FirstPersonController player;
         public Transform spawnPoint;
+        [SerializeField] EvidenceCameraRig evidenceCameraPrefab;
+        [SerializeField] string evidenceProfile = "campaign";
 
         void Awake()
         {
@@ -24,6 +26,8 @@ namespace SilentHall.Gameplay
         {
             if (player != null && spawnPoint != null)
                 player.Teleport(spawnPoint.position, spawnPoint.eulerAngles.y);
+            if (player != null && evidenceCameraPrefab != null)
+                Instantiate(evidenceCameraPrefab).Initialize(player, evidenceProfile);
         }
     }
 }
