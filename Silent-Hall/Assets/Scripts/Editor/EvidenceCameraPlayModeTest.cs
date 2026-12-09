@@ -14,8 +14,7 @@ namespace SilentHall.EditorTools
     [InitializeOnLoad]
     public static class EvidenceCameraPlayModeTest
     {
-        const string Demo = "Assets/Scenes/EvidenceCameraDemo.unity";
-        const string TestScene = "Assets/InitTestSceneEvidenceCamera.unity";
+        const string GameScene = "Assets/Scenes/Game.unity";
         const string Session = "SilentHall.EvidenceTest.";
         static int s_Stage;
         static int s_Errors;
@@ -27,15 +26,9 @@ namespace SilentHall.EditorTools
             if (!SessionState.GetBool(Session + "active", false))
                 return;
             EditorApplication.update += Tick;
+            SceneManager.sceneLoaded += ConfigureProfile;
             Application.logMessageReceived += CountError;
             s_Deadline = EditorApplication.timeSinceStartup + 90;
-        }
-
-        [MenuItem("Silent Hall/Play Evidence Camera Demo")]
-        public static void PlayDemo()
-        {
-            EditorSceneManager.OpenScene(Demo);
-            EditorApplication.delayCall += EditorApplication.EnterPlaymode;
         }
 
         // Run twice with the same -shEvidenceProfile. On the second launch add -shEvidenceReload.
@@ -46,19 +39,7 @@ namespace SilentHall.EditorTools
             if (!profile.StartsWith("evidence-test-", StringComparison.Ordinal))
                 throw new ArgumentException("Set -shEvidenceProfile to a unique name starting with evidence-test-.");
 
-            if (!reload)
-            {
-                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(TestScene) != null)
-                    AssetDatabase.DeleteAsset(TestScene);
-                if (!AssetDatabase.CopyAsset(Demo, TestScene))
-                    throw new InvalidOperationException("Could not copy the demo for the isolated Play Mode test.");
-            }
-
-            var scene = EditorSceneManager.OpenScene(TestScene);
-            var bootstrap = new SerializedObject(Object.FindFirstObjectByType<GameBootstrap>());
-            bootstrap.FindProperty("evidenceProfile").stringValue = profile;
-            bootstrap.ApplyModifiedPropertiesWithoutUndo();
-            EditorSceneManager.SaveScene(scene);
+            EditorSceneManager.OpenScene(GameScene);
 
             SessionState.SetString(Session + "profile", profile);
             SessionState.SetString(Session + "report", BatchTasks.Arg("-shReport", "Logs/evidence-playmode.txt"));
@@ -74,6 +55,18 @@ namespace SilentHall.EditorTools
                 EditorApplication.update -= EnterWhenIdle;
                 EditorApplication.EnterPlaymode();
             }
+        }
+
+        static void ConfigureProfile(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.path != GameScene)
+                return;
+
+            var bootstrap = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<GameBootstrap>()).Single();
+            var fields = new SerializedObject(bootstrap);
+            fields.FindProperty("evidenceProfile").stringValue = SessionState.GetString(Session + "profile", "");
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static void CountError(string message, string stack, LogType type)
@@ -100,12 +93,14 @@ namespace SilentHall.EditorTools
                 var manager = EvidenceManager.Current;
                 if (manager == null && s_Stage != 5)
                     return;
+                if (manager != null && manager.Profile != SessionState.GetString(Session + "profile", ""))
+                    throw new InvalidOperationException("The test did not isolate the evidence save profile.");
                 if (SessionState.GetBool(Session + "reload", false))
                 {
                     AssertRestored(manager);
                     var store = new EvidenceSaveSystem(SessionState.GetString(Session + "profile", ""));
                     Check(store.StartNewGame(), "Starting a new case saves a fresh journal");
-                    EditorSceneManager.LoadSceneInPlayMode(TestScene, new LoadSceneParameters(LoadSceneMode.Single));
+                    EditorSceneManager.LoadSceneInPlayMode(GameScene, new LoadSceneParameters(LoadSceneMode.Single));
                     SessionState.SetBool(Session + "reload", false);
                     s_Stage = 7;
                     s_ReadyAt = EditorApplication.timeSinceStartup + .6;
@@ -115,6 +110,8 @@ namespace SilentHall.EditorTools
                 switch (s_Stage)
                 {
                     case 0:
+                        CheckCampaign();
+                        BuildFixtures();
                         CheckFraming();
                         CaptureAndOpen(manager);
                         s_ReadyAt = EditorApplication.timeSinceStartup + 0.8;
@@ -141,6 +138,7 @@ namespace SilentHall.EditorTools
                         break;
                     case 6:
                         CheckCampaign();
+                        CheckReachableEvidence();
                         Finish(true);
                         return;
                     case 7:
@@ -157,42 +155,89 @@ namespace SilentHall.EditorTools
             }
         }
 
+        // Keep controlled geometry in memory while testing the actual Game scene and player.
+        static void BuildFixtures()
+        {
+            var player = Object.FindFirstObjectByType<FirstPersonController>();
+            player.Teleport(new Vector3(0f, 201f, 0f), 0f);
+            var lens = View(player);
+            Vector3 origin = lens.transform.position;
+            var roof = new GameObject("Evidence test light", typeof(Light)).GetComponent<Light>();
+            roof.type = LightType.Directional;
+            roof.intensity = 1.4f;
+            roof.transform.rotation = Quaternion.Euler(50f, -32f, 0f);
+            Part("Test floor", new Vector3(0f, 200.81f, 6f), new Vector3(20f, .35f, 26f), new Color(.32f, .35f, .4f));
+            Part("Occluding wall", origin + new Vector3(-2.2f, 0f, 4.55f), new Vector3(1.05f, 3.2f, .28f), new Color(.44f, .31f, .19f));
+            Clue("Letter", "fixture-letter", new Vector3(-1.04f, -.11f, 3.8f), new Vector3(.48f, .30f, .048f), new Color(.82f, .63f, .38f), 1, 5f);
+            Clue("Key", "fixture-key", new Vector3(.84f, -.08f, 3.85f), new Vector3(.41f, .24f, .12f), new Color(.66f, .42f, .23f), 2, 5f);
+            Clue("Clock", "fixture-clock", new Vector3(-2.65f, -.08f, 5.85f), new Vector3(.58f, .58f, .08f), new Color(.30f, .13f, .10f), 3, 7f);
+            Clue("Footprint", "fixture-footprint", new Vector3(.08f, .07f, 9.2f), new Vector3(.75f, .4f, .05f), new Color(.5f, .27f, .16f), 4, 3.5f);
+            Clue("Old photograph", "fixture-photo", new Vector3(4.7f, -.01f, 2.6f), new Vector3(.58f, .43f, .055f), new Color(.7f, .63f, .47f), 5, 6f);
+
+            void Clue(string name, string id, Vector3 offset, Vector3 size, Color tint, int order, float range)
+            {
+                var part = Part(name, origin + offset, size, tint);
+                var clue = part.AddComponent<Evidence>();
+                clue.enabled = false;
+                var fields = new SerializedObject(clue);
+                fields.FindProperty("evidenceId").stringValue = id;
+                fields.FindProperty("title").stringValue = name;
+                fields.FindProperty("investigationOrder").intValue = order;
+                fields.FindProperty("maxDistance").floatValue = range;
+                fields.FindProperty("minimumFrameArea").floatValue = .00075f;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                clue.enabled = true;
+            }
+
+            GameObject Part(string name, Vector3 position, Vector3 size, Color tint)
+            {
+                var part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                part.name = name;
+                part.transform.position = position;
+                part.transform.localScale = size;
+                part.GetComponent<Renderer>().material.color = tint;
+                return part;
+            }
+        }
+
+        static Camera View(FirstPersonController player) => player.cameraPivot.GetComponentInChildren<Camera>();
+
         static void CheckFraming()
         {
             var player = Object.FindFirstObjectByType<FirstPersonController>();
-            var lens = player.cameraPivot.GetComponent<Camera>();
+            var lens = View(player);
             var detector = Object.FindFirstObjectByType<EvidenceDetector>();
 
             string[] Visible() => detector.FindVisible(lens, player.transform).Select(clue => clue.Id).ToArray();
 
-            Check(Visible().SequenceEqual(new[] { "demo-letter", "demo-key" }),
+            Check(Visible().SequenceEqual(new[] { "fixture-letter", "fixture-key" }),
                 "Two noncentral clues qualify, occluded, distant and offscreen clues are excluded");
 
             var wall = GameObject.Find("Occluding wall");
             wall.SetActive(false);
-            Check(Visible().Contains("demo-clock"), "Clock becomes visible once the opaque wall is removed");
+            Check(Visible().Contains("fixture-clock"), "Clock becomes visible once the opaque wall is removed");
             wall.SetActive(true);
             var mesh = wall.GetComponent<Renderer>();
             Material opaque = mesh.sharedMaterial;
             var glass = new Material(opaque) { renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent };
             mesh.sharedMaterial = glass;
-            Check(Visible().Contains("demo-clock"), "A transparent surface does not block the clue");
+            Check(Visible().Contains("fixture-clock"), "A transparent surface does not block the clue");
             mesh.sharedMaterial = opaque;
             Object.Destroy(glass);
 
             var footprint = GameObject.Find("Footprint").transform;
             Vector3 position = footprint.position;
             Vector3 scale = footprint.localScale;
-            footprint.position = new Vector3(0f, 1.7f, 3f);
-            Check(Visible().Contains("demo-footprint"), "Footprint qualifies once inside its allowed distance");
+            footprint.position = lens.transform.position + new Vector3(0f, .07f, 3f);
+            Check(Visible().Contains("fixture-footprint"), "Footprint qualifies once inside its allowed distance");
             footprint.localScale = scale * .01f;
-            Check(!Visible().Contains("demo-footprint"), "A tiny visible clue fails the minimum coverage check");
+            Check(!Visible().Contains("fixture-footprint"), "A tiny visible clue fails the minimum coverage check");
             footprint.position = position;
             footprint.localScale = scale;
 
             Quaternion oldRotation = lens.transform.localRotation;
             lens.transform.localRotation = Quaternion.Euler(0f, 62f, 0f);
-            Check(Visible().Contains("demo-photo"), "Turning the camera brings the offscreen clue into frame");
+            Check(Visible().Contains("fixture-photo"), "Turning the camera brings the offscreen clue into frame");
             lens.transform.localRotation = oldRotation;
         }
 
@@ -216,14 +261,15 @@ namespace SilentHall.EditorTools
             Check(equipment.SetEquipped(true), "Camera equips after the journal closes");
 
             var player = Object.FindFirstObjectByType<FirstPersonController>();
-            var anchor = player.cameraPivot.Find("Camera in hands");
-            anchor.position = player.cameraPivot.TransformPoint(new Vector3(0f, 0f, 0.6f));
+            Transform view = View(player).transform;
+            var anchor = view.Find("Camera in hands");
+            anchor.position = view.TransformPoint(new Vector3(0f, 0f, 0.6f));
             anchor.localRotation = Quaternion.identity;
             anchor.gameObject.SetActive(true);
             var renderer = anchor.GetComponentInChildren<MeshRenderer>();
-            Material old = renderer.sharedMaterial;
+            Material[] old = renderer.sharedMaterials;
             var testMaterial = new Material(Shader.Find("Unlit/Color")) { color = Color.magenta };
-            renderer.sharedMaterial = testMaterial;
+            renderer.sharedMaterials = old.Select(_ => testMaterial).ToArray();
 
             var overlay = new GameObject("Test HUD", typeof(Canvas));
             overlay.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -236,11 +282,11 @@ namespace SilentHall.EditorTools
             marker.GetComponent<Image>().color = Color.magenta;
 
             Check(equipment.TryTakePhoto(), "Equipped camera captures a PNG through the real render path");
-            renderer.sharedMaterial = old;
+            renderer.sharedMaterials = old;
             Object.Destroy(testMaterial);
             Object.Destroy(overlay);
             Check(!equipment.TryTakePhoto(), "Shutter cooldown rejects consecutive captures");
-            Check(manager.Records.Select(record => record.id).SequenceEqual(new[] { "demo-letter", "demo-key" }),
+            Check(manager.Records.Select(record => record.id).SequenceEqual(new[] { "fixture-letter", "fixture-key" }),
                 "One shot registers both clues in deterministic order");
             Check(manager.Records.Select(record => record.photoId).Distinct().Count() == 1
                 && manager.Records.All(record => !record.viewed), "Both new entries share one photo and are unread");
@@ -286,10 +332,10 @@ namespace SilentHall.EditorTools
         {
             var equipment = Object.FindFirstObjectByType<CameraEquipmentController>();
             var player = Object.FindFirstObjectByType<FirstPersonController>();
-            player.cameraPivot.localRotation = Quaternion.Euler(80f, 0f, 0f);
+            View(player).transform.localRotation = Quaternion.Euler(80f, 0f, 0f);
             Check(equipment.TryTakePhoto() && manager.Records.Count == 2,
                 "A photo of ordinary geometry adds no records");
-            EditorSceneManager.LoadSceneInPlayMode(TestScene, new LoadSceneParameters(LoadSceneMode.Single));
+            EditorSceneManager.LoadSceneInPlayMode(GameScene, new LoadSceneParameters(LoadSceneMode.Single));
             s_ReadyAt = EditorApplication.timeSinceStartup + .6;
         }
 
@@ -316,7 +362,7 @@ namespace SilentHall.EditorTools
 
         static void CheckCampaign()
         {
-            Check(SceneManager.GetActiveScene().name == "Game", "Playing from the menu loads the production Game scene");
+            Check(SceneManager.GetActiveScene().name == "Game", "The production Game scene loads");
             var player = Object.FindFirstObjectByType<FirstPersonController>();
             var equipment = Object.FindFirstObjectByType<CameraEquipmentController>();
             var journal = Object.FindFirstObjectByType<EvidenceJournalUI>();
@@ -337,6 +383,72 @@ namespace SilentHall.EditorTools
                 "The journal releases control after the note reader closes");
         }
 
+        static void CheckReachableEvidence()
+        {
+            var player = Object.FindFirstObjectByType<FirstPersonController>();
+            var view = View(player);
+            var detector = Object.FindFirstObjectByType<EvidenceDetector>();
+            var clues = Object.FindObjectsByType<Evidence>(FindObjectsSortMode.None);
+            Check(clues.Select(clue => clue.Id).OrderBy(id => id).SequenceEqual(new[]
+            {
+                "manor-intro-note", "manor-library-volumes", "manor-study-clock",
+                "manor-vestibule-case", "manor-vestibule-portrait"
+            }), "All five clues are attached to the original Game scene props");
+            var model = view.transform.Find("Camera in hands").GetComponentInChildren<MeshRenderer>(true);
+            Check(model.sharedMaterials.Length == 4 && model.sharedMaterials.Count(material => material.mainTexture != null) == 3,
+                "The first-person camera uses its textured leather, metal and cloth materials in Game");
+
+            var cameraPosition = view.transform.position;
+            var cameraRotation = view.transform.rotation;
+            try
+            {
+                bool allReachable = true;
+                foreach (var clue in clues)
+                {
+                    var parts = clue.GetComponentsInChildren<Renderer>();
+                    Bounds bounds = parts[0].bounds;
+                    foreach (var part in parts)
+                        bounds.Encapsulate(part.bounds);
+                    bool reachable = CanPhotograph(bounds.center, clue);
+                    allReachable &= reachable;
+                    File.AppendAllText(Report, $"{(reachable ? "PASS" : "FAIL")} A floor-level view can photograph {clue.Id} at {bounds}\n");
+                }
+                Check(allReachable, "All five production clues have a valid shooting position");
+            }
+            finally
+            {
+                view.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
+            }
+
+            bool CanPhotograph(Vector3 center, Evidence clue)
+            {
+                int clear = 0;
+                foreach (float radius in new[] { .85f, 1.1f, 1.45f, 2f, 2.6f })
+                {
+                    for (int i = 0; i < 16; i++)
+                    {
+                        Vector3 side = Quaternion.Euler(0f, i * 22.5f, 0f) * Vector3.forward * radius;
+                        if (!Physics.Raycast(center + side + Vector3.up * .45f, Vector3.down, out var floor, 3.2f,
+                                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                            || floor.normal.y < .8f)
+                            continue;
+                        Vector3 feet = floor.point + Vector3.up * .1f;
+                        if (Physics.CheckCapsule(feet + Vector3.up * .25f, feet + Vector3.up * 1.5f, .21f,
+                                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                            continue;
+                        clear++;
+                        Vector3 eye = feet + Vector3.up * 1.55f;
+                        view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(center - eye));
+                        if (detector.FindVisible(view, player.transform).Contains(clue))
+                            return true;
+                    }
+                }
+                File.AppendAllText(Report, $"{clue.Id}: {clear} clear positions. Camera mask {view.cullingMask}. "
+                    + $"Renderers: {string.Join(", ", clue.GetComponentsInChildren<Renderer>().Select(part => $"{part.name}, layer={part.gameObject.layer}, enabled={part.enabled}"))}\n");
+                return false;
+            }
+        }
+
         static void Check(bool success, string message)
         {
             if (!success)
@@ -351,6 +463,7 @@ namespace SilentHall.EditorTools
             File.AppendAllText(Report, $"{(success ? "PASS" : "FAIL")} evidence Play Mode run, Unity errors: {s_Errors}\n");
             SessionState.SetBool(Session + "active", false);
             EditorApplication.update -= Tick;
+            SceneManager.sceneLoaded -= ConfigureProfile;
             Application.logMessageReceived -= CountError;
             EditorApplication.Exit(success ? 0 : 1);
         }

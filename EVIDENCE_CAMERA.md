@@ -1,6 +1,6 @@
 # Фотоаппарат и дневник улик
 
-Откройте `Silent-Hall/Assets/Scenes/EvidenceCameraDemo.unity` в Unity `6000.3.29f1` и нажмите Play. В первой позиции в кадр попадают письмо и ключ. Часы находятся за ширмой слева, табличка со следом обуви слишком далеко, старая фотография находится справа за пределами кадра. Подойдите к табличке, обойдите ширму и повернитесь вправо, чтобы проверить остальные улики. Учебная сцена использует собственный дневник. В сцене `Game` настроены стартовая записка и часы в кабинете.
+Запустите сцену `Silent-Hall/Assets/Scenes/Game.unity` в Unity `6000.3.29f1`. Улики встроены в поместье. В начале можно сфотографировать записку. В вестибюле найдите чемодан и фотографию канала, в кабинете — часы, а в библиотеке — книги на круглом столе. Фотографии и дневник используют профиль кампании.
 
 | Управление | Действие |
 | --- | --- |
@@ -22,7 +22,7 @@
 
 ## Замена ресурсов и настройка
 
-- Откройте `Assets/Prefabs/EvidenceCamera/EvidenceCameraRig.prefab`. В **Camera Equipment Controller** замените **Camera Model** на префаб модели с локальной осью `+Z` в сторону объектива. Рендереры модели исключаются из фотографии автоматически. Значения **Hidden Position**, **Carry Position**, **Aim Position** и соответствующие поля **Angles** задают позы относительно камеры игрока.
+- Откройте `Assets/Prefabs/EvidenceCamera/EvidenceCameraRig.prefab`. У штатной модели есть материалы кожи, металла и ткани на основе текстур проекта. В **Camera Equipment Controller** замените **Camera Model** на префаб модели с локальной осью `+Z` в сторону объектива. Рендереры модели исключаются из фотографии автоматически. Значения **Hidden Position**, **Carry Position**, **Aim Position** и соответствующие поля **Angles** задают позы относительно камеры игрока.
 - Замените **Shutter Clip** в **Camera Equipment Controller** и **Discovery Clip** в **Evidence Notification UI**. Громкость задаётся общим **Audio Source** рига и настройками игры.
 - Назначьте PNG, импортированный как **Sprite (2D and UI)**, в **Paper Texture** компонента **Evidence Journal UI**. Для собственного видоискателя используйте прозрачный спрайт в **Viewfinder Overlay** компонента **Evidence Notification UI**. Шрифт задаётся в **Evidence Camera Rig**.
 - В **Photo Capture** можно изменить ширину PNG и маску **Photo Layers**. Пропорции кадра берутся с камеры игрока.
@@ -35,4 +35,4 @@
 
 ## Автоматическая проверка
 
-Запустите Unity с графикой и аргументами `-batchmode -projectPath <путь к Unity-проекту> -executeMethod SilentHall.EditorTools.EvidenceCameraPlayModeTest.Run -shEvidenceProfile evidence-test-<уникальный суффикс> -shReport Logs/evidence-test.txt`. Для проверки после полного перезапуска повторите команду с тем же профилем, добавив `-shEvidenceReload` и указав новый файл отчёта. Используйте отдельный новый профиль для каждого полного цикла.
+Проверка открывает существующую сцену Game, создаёт контрольные объекты только в памяти и использует отдельный профиль. Запустите Unity с графикой и аргументами `-batchmode -projectPath <путь к Unity-проекту> -executeMethod SilentHall.EditorTools.EvidenceCameraPlayModeTest.Run -shEvidenceProfile evidence-test-<уникальный суффикс> -shReport Logs/evidence-test.txt`. Для проверки после полного перезапуска повторите команду с тем же профилем, добавив `-shEvidenceReload` и указав новый файл отчёта. Используйте отдельный новый профиль для каждого полного цикла.

@@ -17,12 +17,14 @@ namespace SilentHall.Gameplay
 
         public event Action Changed;
         public event Action<IReadOnlyList<EvidenceRecord>> Discovered;
+        public string Profile { get; private set; }
         public IReadOnlyList<EvidenceRecord> Records => m_Progress.records;
 
         internal void Initialize(string profile)
         {
             m_Save = new EvidenceSaveSystem(profile);
             m_Progress = m_Save.Load();
+            Profile = profile;
             foreach (var record in m_Progress.records)
                 m_Found.Add(record.id);
             Current = this;
