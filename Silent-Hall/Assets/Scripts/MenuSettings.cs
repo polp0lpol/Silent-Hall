@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,6 +6,8 @@ public class MenuSettings : MonoBehaviour
 {
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private Slider sensitivitySlider;
+    [SerializeField] private TMP_Text volumeValue;
+    [SerializeField] private TMP_Text sensitivityValue;
 
     private const string VolumeKey = "MasterVolume";
     private const string SensitivityKey = "MouseSensitivity";
@@ -39,6 +42,7 @@ public class MenuSettings : MonoBehaviour
         volumeSlider.SetValueWithoutNotify(volume);
         sensitivitySlider.SetValueWithoutNotify(MouseSensitivity);
         AudioListener.volume = volumeSlider.value / 100f;
+        ShowValues();
 
         volumeSlider.onValueChanged.AddListener(ChangeVolume);
         sensitivitySlider.onValueChanged.AddListener(ChangeSensitivity);
@@ -47,11 +51,21 @@ public class MenuSettings : MonoBehaviour
     private void ChangeVolume(float value)
     {
         SetMasterVolume(value);
+        ShowValues();
     }
 
     private void ChangeSensitivity(float value)
     {
         SetMouseSensitivity(value);
+        ShowValues();
+    }
+
+    private void ShowValues()
+    {
+        if (volumeValue != null)
+            volumeValue.text = Mathf.RoundToInt(volumeSlider.value).ToString();
+        if (sensitivityValue != null)
+            sensitivityValue.text = sensitivitySlider.value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public void SaveSettings()
