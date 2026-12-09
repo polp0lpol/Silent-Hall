@@ -24,10 +24,33 @@ namespace SilentHall.Gameplay
         {
             m_Save = new EvidenceSaveSystem(profile);
             m_Progress = m_Save.Load();
+            UpdateStoryRecordText();
             Profile = profile;
             foreach (var record in m_Progress.records)
                 m_Found.Add(record.id);
             Current = this;
+        }
+
+        // Match the revised documents by persistent ID so existing cases retain their discoveries and photographs.
+        void UpdateStoryRecordText()
+        {
+            bool changed = false;
+            foreach (var clue in Evidence.Available)
+            {
+                if (clue.Id is not ("manor-housekeeper-statement" or "manor-solicitor-letter" or "manor-duty-ledger"))
+                    continue;
+
+                var saved = m_Progress.records.Find(record => record.id == clue.Id);
+                if (saved == null || (saved.title == clue.Title && saved.description == clue.Description))
+                    continue;
+
+                saved.title = clue.Title;
+                saved.description = clue.Description;
+                changed = true;
+            }
+
+            if (changed)
+                m_Save.TrySave(m_Progress);
         }
 
         void OnDestroy()

@@ -107,6 +107,14 @@ namespace SilentHall.EditorTools
                 {
                     AssertRestored(manager);
                     Check(StoryClueIds.All(manager.HasDiscovered), "All three story clues survive a full restart");
+                    var restored = manager.Records.Single(record => record.id == StoryClueIds[0]);
+                    Check(restored.title == MargaretTitle && restored.description.Contains("Прислуга поместья") && restored.viewed,
+                        "The old saved title and role text are refreshed with the read state preserved");
+                    Check(StoryClueIds.All(id => manager.Records.Single(record => record.id == id).description.Contains("Маргарет Эллис")),
+                        "The legacy versions of all three documents have been updated");
+                    var earlierPhoto = manager.LoadPhoto(restored);
+                    Check(earlierPhoto != null, "The original saved photograph is still available");
+                    Object.Destroy(earlierPhoto);
                     var store = new EvidenceSaveSystem(SessionState.GetString(Session + "profile", ""));
                     Check(store.StartNewGame(), "Starting a new case saves a fresh journal");
                     EditorSceneManager.LoadSceneInPlayMode(GameScene, new LoadSceneParameters(LoadSceneMode.Single));
@@ -161,7 +169,9 @@ namespace SilentHall.EditorTools
                         Check(journal.TrySetOpen(true) && journal.GetComponentsInChildren<EvidenceEntryUI>(true)
                             .Count(entry => entry.Thumbnail.texture != null) >= StoryClueIds.Length + 2,
                             "The journal lists the captured story clues with their thumbnails");
+                        CheckRevisedJournal(journal, manager);
                         journal.TrySetOpen(false);
+                        WriteLegacyStoryText(manager.Profile);
                         Finish(true);
                         return;
                     case 8:
@@ -484,7 +494,8 @@ namespace SilentHall.EditorTools
         {
             var clue = Object.FindObjectsByType<Evidence>(FindObjectsSortMode.None).Single(candidate => candidate.Id == id);
             var note = clue.GetComponent<Note>();
-            Check(note != null && note.body == clue.Description, $"Examination and journal show the same text for {id}");
+            Check(note != null && note.body == clue.Description && note.body.Contains("Маргарет Эллис"),
+                $"Examination and journal show the same revised text for {id}");
             var equipment = Object.FindFirstObjectByType<CameraEquipmentController>();
             var player = Object.FindFirstObjectByType<FirstPersonController>();
             var view = View(player).transform;
@@ -515,6 +526,79 @@ namespace SilentHall.EditorTools
             string caseRoot = Path.Combine(Application.persistentDataPath, "EvidenceCamera", manager.Profile);
             string preview = Directory.GetFiles(caseRoot, record.photoId + ".png", SearchOption.AllDirectories).Single();
             File.Copy(preview, Path.Combine("Logs", id + ".png"), true);
+        }
+
+        const string MargaretTitle = "Записка Маргарет Эллис";
+
+        static void CheckRevisedJournal(EvidenceJournalUI journal, EvidenceManager manager)
+        {
+            var images = journal.GetComponentsInChildren<Image>(true);
+            Check(images.Any(image => image.gameObject.name == "Journal cover" && image.sprite != null)
+                && images.Count(image => (image.name == "Left page" || image.name == "Right page") && image.sprite != null) == 2,
+                "The journal has a textured cover and two textured pages");
+
+            var row = journal.GetComponentsInChildren<EvidenceEntryUI>(true).Single(entry =>
+                entry.GetComponentsInChildren<Text>(true).Any(label => label.text == MargaretTitle));
+            row.GetComponent<Button>().onClick.Invoke();
+            Check(journal.GetComponentsInChildren<Text>(true).Any(label => label.text.Contains("Прислуга поместья"))
+                && manager.Records.Single(record => record.id == StoryClueIds[0]).viewed,
+                "Selecting Margaret's note reveals her role and marks the record read");
+
+            string previewPath = BatchTasks.Arg("-shJournalPreview", "");
+            if (!string.IsNullOrEmpty(previewPath))
+                CaptureJournalPreview(journal, previewPath);
+        }
+
+        static void WriteLegacyStoryText(string profile)
+        {
+            string path = Path.Combine(Application.persistentDataPath, "EvidenceCamera", profile, "journal.json");
+            string journal = File.ReadAllText(path);
+            Check(journal.Contains(MargaretTitle), "The test case contains the revised story records");
+            File.WriteAllText(path, journal.Replace(MargaretTitle, "Записка экономки")
+                .Replace("Маргарет Эллис", "Экономка").Replace("\\nПрислуга поместья", ""));
+        }
+
+        static void CaptureJournalPreview(EvidenceJournalUI journal, string path)
+        {
+            var view = View(Object.FindFirstObjectByType<FirstPersonController>());
+            var canvas = journal.GetComponentInParent<Canvas>();
+            var group = canvas.transform.Find("Evidence journal").GetComponent<CanvasGroup>();
+            group.gameObject.SetActive(true);
+            group.alpha = 1f;
+            var heldCamera = view.transform.Find("Camera in hands").gameObject;
+            bool cameraVisible = heldCamera.activeSelf;
+            var toast = canvas.transform.Find("Evidence notification");
+            bool toastVisible = toast != null && toast.gameObject.activeSelf;
+            RenderTexture target = RenderTexture.GetTemporary(1440, 900, 24);
+            RenderTexture previous = RenderTexture.active;
+            var photo = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            try
+            {
+                heldCamera.SetActive(false);
+                if (toast != null)
+                    toast.gameObject.SetActive(false);
+                view.targetTexture = target;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = view;
+                canvas.planeDistance = 1f;
+                Canvas.ForceUpdateCanvases();
+                view.Render();
+                RenderTexture.active = target;
+                photo.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                File.WriteAllBytes(path, photo.EncodeToPNG());
+            }
+            finally
+            {
+                heldCamera.SetActive(cameraVisible);
+                if (toast != null)
+                    toast.gameObject.SetActive(toastVisible);
+                canvas.worldCamera = null;
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                view.targetTexture = null;
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(photo);
+            }
         }
 
         static void CheckIntroNoteAim()
