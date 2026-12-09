@@ -120,7 +120,24 @@ namespace SilentHall.Gameplay
             {
                 if (player != null && hit.transform.IsChildOf(player))
                     continue;
-                if (hit.collider.GetComponentInParent<Evidence>() != clue)
+                if (hit.collider.GetComponentInParent<Evidence>() != clue && !IsTransparent(hit.collider))
+                    return false;
+            }
+            return true;
+        }
+
+        static bool IsTransparent(Collider collider)
+        {
+            if (!collider.TryGetComponent<Renderer>(out var renderer))
+                return false;
+
+            var materials = renderer.sharedMaterials;
+            if (materials.Length == 0)
+                return false;
+
+            foreach (var material in materials)
+            {
+                if (material == null || material.renderQueue < (int)UnityEngine.Rendering.RenderQueue.Transparent)
                     return false;
             }
             return true;

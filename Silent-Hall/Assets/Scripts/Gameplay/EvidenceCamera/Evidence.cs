@@ -60,10 +60,20 @@ namespace SilentHall.Gameplay
         void OnValidate()
         {
             if (string.IsNullOrWhiteSpace(evidenceId))
-                GenerateId();
+                evidenceId = Guid.NewGuid().ToString("N");
         }
 
         [ContextMenu("Generate new evidence ID")]
-        void GenerateId() => evidenceId = Guid.NewGuid().ToString("N");
+        void GenerateId()
+        {
+#if UNITY_EDITOR
+            UnityEditor.Undo.RecordObject(this, "Generate evidence ID");
+#endif
+            evidenceId = Guid.NewGuid().ToString("N");
+#if UNITY_EDITOR
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(this);
+            UnityEditor.EditorUtility.SetDirty(this);
+#endif
+        }
     }
 }

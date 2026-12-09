@@ -47213,6 +47213,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.GameBootstrap
   player: {fileID: 1538097124}
   spawnPoint: {fileID: 2099535926}
+  evidenceCameraPrefab: {fileID: 7728620965546303128, guid: 583ee31350cc08644983188482ed419b, type: 3}
+  evidenceProfile: campaign
 --- !u!1001 &1050322718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49208,13 +49210,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aaae6c1fa8df9df4e868cff2401001af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1088839917}
   m_SourcePrefab: {fileID: 100100000, guid: aaae6c1fa8df9df4e868cff2401001af, type: 3}
 --- !u!4 &1088839915 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aaae6c1fa8df9df4e868cff2401001af, type: 3}
   m_PrefabInstance: {fileID: 1088839914}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1088839916 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: aaae6c1fa8df9df4e868cff2401001af, type: 3}
+  m_PrefabInstance: {fileID: 1088839914}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1088839917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088839916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41525a7dcd21fef41ab429e406054b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.Evidence
+  evidenceId: manor-study-clock
+  title: "\u0427\u0430\u0441\u044B \u0432 \u043A\u0430\u0431\u0438\u043D\u0435\u0442\u0435"
+  description: "\u041D\u0430 \u0441\u0442\u0435\u043A\u043B\u0435 \u043D\u0430\u0441\u0442\u0435\u043D\u043D\u044B\u0445
+    \u0447\u0430\u0441\u043E\u0432 \u0432\u0438\u0434\u0435\u043D \u0441\u043B\u0435\u0434
+    \u043F\u0430\u043B\u044C\u0446\u0430. \u0427\u0430\u0441\u044B \u043C\u043E\u0433\u043B\u0438
+    \u043D\u0435\u0434\u0430\u0432\u043D\u043E \u043F\u043E\u043F\u0440\u0430\u0432\u0438\u0442\u044C
+    \u0432\u0440\u0443\u0447\u043D\u0443\u044E."
+  category: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B"
+  investigation: "\u0418\u0441\u0447\u0435\u0437\u043D\u043E\u0432\u0435\u043D\u0438\u0435
+    \u0432 \u0421\u0430\u0439\u043B\u0435\u043D\u0442-\u0425\u043E\u043B\u043B\u0435"
+  investigationOrder: 2
+  maxDistance: 5
+  minimumFrameArea: 0.0007
+  visibilityColliders: []
 --- !u!1 &1089494700
 GameObject:
   m_ObjectHideFlags: 0
@@ -96723,6 +96759,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d060f6a09d71905489afaf90cecc2c5d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2026304025}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d060f6a09d71905489afaf90cecc2c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2026304027}
   m_SourcePrefab: {fileID: 100100000, guid: d060f6a09d71905489afaf90cecc2c5d, type: 3}
 --- !u!4 &2026304023 stripped
 Transform:
@@ -96784,6 +96823,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.36, y: 0.1, z: 0.3}
   m_Center: {x: 0, y: 0.04, z: 0}
+--- !u!114 &2026304027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026304024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41525a7dcd21fef41ab429e406054b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.Evidence
+  evidenceId: manor-intro-note
+  title: "\u0417\u0430\u043F\u0438\u0441\u043A\u0430 \u043E \u043F\u0440\u043E\u043F\u0430\u0436\u0435
+    \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0430"
+  description: "\u0412\u043B\u0430\u0434\u0435\u043B\u0435\u0446 \u043F\u043E\u043C\u0435\u0441\u0442\u044C\u044F
+    \u0438\u0441\u0447\u0435\u0437 \u043F\u0435\u0440\u0435\u0434 \u043E\u0433\u043B\u0430\u0448\u0435\u043D\u0438\u0435\u043C
+    \u0437\u0430\u0432\u0435\u0449\u0430\u043D\u0438\u044F. \u0427\u0435\u0442\u0432\u0435\u0440\u043E
+    \u043E\u0431\u0438\u0442\u0430\u0442\u0435\u043B\u0435\u0439 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u044E\u0442,
+    \u0447\u0442\u043E \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0432\u0438\u0434\u0435\u043B\u0438."
+  category: "\u0411\u0443\u043C\u0430\u0433\u0438"
+  investigation: "\u0418\u0441\u0447\u0435\u0437\u043D\u043E\u0432\u0435\u043D\u0438\u0435
+    \u0432 \u0421\u0430\u0439\u043B\u0435\u043D\u0442-\u0425\u043E\u043B\u043B\u0435"
+  investigationOrder: 1
+  maxDistance: 3.5
+  minimumFrameArea: 0.0005
+  visibilityColliders: []
 --- !u!1 &2027078958
 GameObject:
   m_ObjectHideFlags: 0

@@ -54,6 +54,7 @@ namespace SilentHall.Gameplay
 
         public bool IsGrounded { get; private set; }
         public float HorizontalSpeed { get; private set; }
+        public float GameplayFieldOfView => m_BaseFov + sprintFovIncrease * m_BobRunBlend;
 
         CharacterController m_Controller;
         Vector3 m_Velocity;
@@ -120,7 +121,7 @@ namespace SilentHall.Gameplay
             Vector3 wish = (transform.right * input.x + transform.forward * input.y) * speed;
             Vector3 horizontal = new Vector3(m_Velocity.x, 0f, m_Velocity.z);
             float accel = IsGrounded ? acceleration : acceleration * airControl;
-            horizontal = Vector3.MoveTowards(horizontal, wish, accel * dt);
+            horizontal = blocked ? Vector3.zero : Vector3.MoveTowards(horizontal, wish, accel * dt);
             m_Velocity.x = horizontal.x;
             m_Velocity.z = horizontal.z;
 
@@ -220,8 +221,7 @@ namespace SilentHall.Gameplay
             // Dynamic sprint FOV
             if (m_ViewCamera != null)
             {
-                m_ViewCamera.fieldOfView =
-                    m_BaseFov + sprintFovIncrease * m_BobRunBlend;
+                m_ViewCamera.fieldOfView = GameplayFieldOfView;
             }
         }
 
