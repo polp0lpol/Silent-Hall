@@ -122,6 +122,8 @@ namespace SilentHall.EditorTools
 
         public static void ImageStats() => Guarded(ManorBuilder.ImageStats);
 
+        public static void AddFlashlight() => Guarded(ManorBuilder.AddFlashlight);
+
         /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project).</summary>
         public static void BuildPlayer()
         {

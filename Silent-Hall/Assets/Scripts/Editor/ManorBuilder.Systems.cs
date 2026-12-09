@@ -605,6 +605,7 @@ namespace SilentHall.EditorTools
 
             var fps = player.AddComponent<FirstPersonController>();
             fps.cameraPivot = camGo.transform;
+            BuildFlashlight(player, camGo.transform);
             var inter = player.AddComponent<PlayerInteractor>();
             inter.viewCamera = cam;
             inter.range = 2.4f;
