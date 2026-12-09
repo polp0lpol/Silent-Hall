@@ -1043,7 +1043,6 @@ GameObject:
   - component: {fileID: 1090842933}
   - component: {fileID: 1090842937}
   - component: {fileID: 1090842938}
-  - component: {fileID: 1090842939}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1162,21 +1161,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuSettings
   volumeSlider: {fileID: 1646123582}
   sensitivitySlider: {fileID: 1486477613}
---- !u!114 &1090842939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1090842932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5623664042e0d06419cb7c38647f7d2c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.EvidenceNewGameMenu
-  menu: {fileID: 1090842937}
-  playButton: {fileID: 1822707139}
-  font: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75, type: 3}
 --- !u!1 &1098375579
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,7 +1287,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

@@ -385,11 +385,7 @@ namespace SilentHall.EditorTools
         static void CheckMainMenu()
         {
             Check(SceneManager.GetActiveScene().name == "MainMenu", "The production main menu loads");
-            GameObject.Find("New Game").GetComponent<Button>().onClick.Invoke();
-            var confirmation = GameObject.Find("Confirm new game");
-            Check(confirmation != null && confirmation.activeSelf, "New Game opens a confirmation dialog");
-            confirmation.transform.Find("Dialog/Отмена").GetComponent<Button>().onClick.Invoke();
-            Check(!confirmation.activeSelf, "Cancel returns from the confirmation without starting a new case");
+            Check(GameObject.Find("New Game") == null, "The main menu has no separate New Game button");
             GameObject.Find("PlayButton").GetComponent<Button>().onClick.Invoke();
         }
 
