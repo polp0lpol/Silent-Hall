@@ -213,11 +213,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.EvidenceJournalUI
   journalKey: 9
   animationDuration: 0.21
-  cover: {r: 0.101960786, g: 0.08627451, b: 0.08235294, a: 1}
-  paper: {r: 0.79607844, g: 0.7372549, b: 0.6117647, a: 1}
-  ink: {r: 0.14509805, g: 0.11372549, b: 0.09411765, a: 1}
-  accent: {r: 0.87058824, g: 0.7764706, b: 0.54509807, a: 1}
-  paperTexture: {fileID: 0}
+  cover: {r: 0.8745098, g: 0.83137256, b: 0.8, a: 1}
+  paper: {r: 1, g: 0.98039216, b: 0.9372549, a: 1}
+  ink: {r: 0.1882353, g: 0.13333334, b: 0.101960786, a: 1}
+  accent: {r: 0.85490197, g: 0.7176471, b: 0.47843137, a: 0.9411765}
+  paperTexture: {fileID: 21300000, guid: 6531881fb864c2041aaa5f6671d4f5a5, type: 3}
+  coverTexture: {fileID: 21300000, guid: 16989a5fb6b185a479e9b76031a43e90, type: 3}
 --- !u!114 &1669867371348313966
 MonoBehaviour:
   m_ObjectHideFlags: 0

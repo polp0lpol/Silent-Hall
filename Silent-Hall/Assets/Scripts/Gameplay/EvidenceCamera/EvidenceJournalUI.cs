@@ -18,6 +18,7 @@ namespace SilentHall.Gameplay
         [SerializeField] Color ink = new Color32(37, 29, 24, 255);
         [SerializeField] Color accent = new Color32(222, 198, 139, 255);
         [SerializeField] Sprite paperTexture;
+        [SerializeField] Sprite coverTexture;
 
         readonly Dictionary<string, EvidenceEntryUI> m_Rows = new();
         readonly Dictionary<string, Texture2D> m_Thumbnails = new();
@@ -38,6 +39,7 @@ namespace SilentHall.Gameplay
         Text m_Description;
         Text m_PhotoUnavailable;
         RawImage m_Photo;
+        AspectRatioFitter m_PhotoMount;
         CursorLockMode m_PreviousLock;
         bool m_PreviousCursor;
         float m_Animation;
@@ -161,7 +163,7 @@ namespace SilentHall.Gameplay
                     EvidenceUI.SetPhoto(row.Thumbnail, thumbnail);
                     m_Rows.Add(record.id, row);
                 }
-                row.Refresh(record, record == m_Selected ? accent : paper);
+                row.Refresh(record, record == m_Selected ? accent : new Color32(220, 193, 149, 140));
             }
         }
 
@@ -201,11 +203,13 @@ namespace SilentHall.Gameplay
                     Destroy(m_FullPhoto);
                 m_FullPhoto = m_Manager.LoadPhoto(record);
                 EvidenceUI.SetPhoto(m_Photo, m_FullPhoto);
+                m_PhotoMount.aspectRatio = m_FullPhoto != null ? (float)m_FullPhoto.width / m_FullPhoto.height : 1.5f;
                 m_PhotoUnavailable.enabled = m_FullPhoto == null;
                 m_Title.text = record.title;
                 m_Metadata.text = $"{record.category}  ·  № {record.order}  ·  {FormatTime(record.foundUtc)}";
                 m_Description.text = string.IsNullOrWhiteSpace(record.investigation)
-                    ? record.description : record.investigation + "\n\n" + record.description;
+                    ? record.description : record.investigation + "\n" + record.description;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(m_DescriptionScroll.content);
                 m_DescriptionScroll.verticalNormalizedPosition = 1f;
                 Refresh();
             }
@@ -219,63 +223,125 @@ namespace SilentHall.Gameplay
         void Build(Transform canvas)
         {
             var badge = EvidenceUI.Rect(canvas, "Unread evidence", Vector2.one, Vector2.one, -230, -63, 24, 24);
-            EvidenceUI.Panel(badge, cover);
+            Surface(badge, cover, coverTexture);
             m_Badge = EvidenceUI.Label(EvidenceUI.Rect(badge, "Unread count", Vector2.zero, Vector2.one, 9, 0, 9, 0),
-                m_Font, "", 16, accent, TextAnchor.MiddleCenter);
+                m_Font, "", 16, paper, TextAnchor.MiddleCenter);
             var root = EvidenceUI.Rect(canvas, "Evidence journal", Vector2.zero, Vector2.one);
             m_Group = root.gameObject.AddComponent<CanvasGroup>();
             m_Group.interactable = false;
             m_Group.blocksRaycasts = false;
-            EvidenceUI.Panel(root, new Color(0.04f, 0.035f, 0.03f, 0.83f), true);
+            EvidenceUI.Panel(root, new Color(.035f, .026f, .02f, .79f), true);
 
-            m_Book = EvidenceUI.Rect(root, "Journal cover", new Vector2(0.055f, 0.07f), new Vector2(0.945f, 0.93f));
-            EvidenceUI.Panel(m_Book, cover);
-            var page = EvidenceUI.Rect(m_Book, "Journal paper", Vector2.zero, Vector2.one, 11, 11, 11, 11);
-            EvidenceUI.Panel(page, paper).sprite = paperTexture;
-            var heading = EvidenceUI.Label(EvidenceUI.Rect(page, "Heading", new Vector2(0f, 0.91f), Vector2.one,
-                24, 0, 130, 9), m_Font, "Дневник улик", 34, ink);
+            var min = new Vector2(.055f, .064f);
+            var max = new Vector2(.945f, .936f);
+            var shadow = EvidenceUI.Rect(root, "Book shadow", min, max, -5, -12, -5, 1);
+            EvidenceUI.Panel(shadow, new Color(.05f, .022f, .016f, .80f));
+            m_Book = EvidenceUI.Rect(root, "Journal cover", min, max);
+            Surface(m_Book, cover, coverTexture);
+
+            var edge = EvidenceUI.Rect(m_Book, "Page block", Vector2.zero, Vector2.one, 20, 19, 20, 19);
+            EvidenceUI.Panel(edge, new Color32(142, 113, 81, 255));
+            for (int i = 0; i < 3; i++)
+            {
+                float height = 3 + i * 3;
+                var bottomEdge = EvidenceUI.Rect(edge, "Page edge", Vector2.zero, Vector2.right, 2, height, 2, -height - 1);
+                EvidenceUI.Panel(bottomEdge, new Color32(194, 162, 116, 255));
+            }
+            var spread = EvidenceUI.Rect(m_Book, "Open journal", Vector2.zero, Vector2.one, 23, 30, 23, 24);
+            const float gutter = .382f;
+            var leftPage = EvidenceUI.Rect(spread, "Left page", Vector2.zero, new Vector2(gutter, 1f));
+            var rightPage = EvidenceUI.Rect(spread, "Right page", new Vector2(gutter, 0f), Vector2.one);
+            Surface(leftPage, paper, paperTexture);
+            Surface(rightPage, paper, paperTexture);
+            DrawGutter(spread, gutter);
+            BuildIndex(leftPage);
+            BuildDetail(rightPage);
+        }
+
+        static Image Surface(RectTransform rect, Color tint, Sprite texture, bool interactive = false)
+        {
+            var image = EvidenceUI.Panel(rect, tint, interactive);
+            image.sprite = texture;
+            return image;
+        }
+
+        static void DrawGutter(RectTransform spread, float position)
+        {
+            var binding = EvidenceUI.Rect(spread, "Binding", new Vector2(position, 0f), new Vector2(position, 1f),
+                -2, 0, -2, 0);
+            EvidenceUI.Panel(binding, new Color32(95, 63, 47, 200));
+            for (int i = 0; i < 4; i++)
+            {
+                float inset = 2 + i * 3;
+                Color shadow = new Color(.27f, .13f, .07f, .19f - i * .041f);
+                var left = EvidenceUI.Rect(binding, "Left fold shadow", Vector2.zero, Vector2.up, -inset - 3, 0, inset, 0);
+                var right = EvidenceUI.Rect(binding, "Right fold shadow", Vector2.right, Vector2.one, inset, 0, -inset - 3, 0);
+                EvidenceUI.Panel(left, shadow);
+                EvidenceUI.Panel(right, shadow);
+            }
+        }
+
+        void BuildIndex(RectTransform page)
+        {
+            var heading = EvidenceUI.Label(EvidenceUI.Rect(page, "Heading", new Vector2(0f, .89f), Vector2.one,
+                25, 0, 22, 14), m_Font, "Дневник улик", 36, ink);
             heading.fontStyle = FontStyle.Bold;
-            m_Count = EvidenceUI.Label(EvidenceUI.Rect(page, "Counts", new Vector2(0f, 0.83f), new Vector2(1f, 0.91f),
-                26, 4, 130, 3), m_Font, "", 16, ink);
-            var close = EvidenceUI.Rect(page, "Close", Vector2.one, Vector2.one, -123, -65, 24, 24);
-            EvidenceUI.Button(EvidenceUI.Panel(close, cover, true)).onClick.AddListener(() => TrySetOpen(false));
-            EvidenceUI.Label(EvidenceUI.Rect(close, "Caption", Vector2.zero, Vector2.one), m_Font,
-                "Закрыть", 16, paper, TextAnchor.MiddleCenter);
+            heading.resizeTextForBestFit = true;
+            heading.resizeTextMinSize = 23;
+            heading.resizeTextMaxSize = 36;
+            m_Count = EvidenceUI.Label(EvidenceUI.Rect(page, "Counts", new Vector2(0f, .815f),
+                new Vector2(1f, .895f), 27, 0, 22, 0), m_Font, "", 16, ink);
+            var rule = EvidenceUI.Rect(page, "Index rule", new Vector2(0f, .79f), new Vector2(1f, .79f), 25, 0, 23, -1);
+            EvidenceUI.Panel(rule, new Color32(131, 90, 61, 164));
 
-            var listPanel = EvidenceUI.Rect(page, "Found evidence list", Vector2.zero, new Vector2(0.36f, 0.81f),
-                23, 23, 0, 0);
-            EvidenceUI.Panel(listPanel, new Color32(94, 76, 62, 255));
-            m_List = EvidenceUI.Scroll(EvidenceUI.Rect(listPanel, "List scroll", Vector2.zero, Vector2.one, 7, 7, 7, 7), 5);
+            var cards = EvidenceUI.Rect(page, "Found evidence list", Vector2.zero, new Vector2(1f, .79f),
+                25, 20, 23, 11);
+            m_List = EvidenceUI.Scroll(cards, 8);
+        }
 
-            var detailPage = EvidenceUI.Rect(page, "Evidence detail page", new Vector2(0.36f, 0f), new Vector2(1f, 0.81f),
-                16, 23, 23, 0);
-            EvidenceUI.Panel(detailPage, new Color32(183, 166, 136, 255));
-            m_Empty = EvidenceUI.Label(EvidenceUI.Rect(detailPage, "Empty state", Vector2.zero, Vector2.one, 12, 12, 12, 12),
-                m_Font, "", 23, ink, TextAnchor.MiddleCenter);
-            m_Detail = EvidenceUI.Rect(detailPage, "Selected evidence", Vector2.zero, Vector2.one, 16, 12, 16, 12);
+        void BuildDetail(RectTransform page)
+        {
+            var close = EvidenceUI.Rect(page, "Close", Vector2.one, Vector2.one, -124, -55, 24, 17);
+            EvidenceUI.Button(Surface(close, cover, coverTexture, true)).onClick.AddListener(() => TrySetOpen(false));
+            EvidenceUI.Label(EvidenceUI.Rect(close, "Caption", Vector2.zero, Vector2.one), m_Font, "Закрыть",
+                16, new Color32(250, 234, 205, 255), TextAnchor.MiddleCenter);
 
-            var print = EvidenceUI.Rect(m_Detail, "Polaroid mount", new Vector2(0.025f, 0.39f), new Vector2(0.975f, 1f));
-            EvidenceUI.Panel(print, new Color32(231, 221, 196, 255));
-            var mat = EvidenceUI.Rect(print, "Print area", Vector2.zero, Vector2.one, 10, 23, 10, 10);
-            EvidenceUI.Panel(mat, cover);
-            m_Photo = EvidenceUI.Photo(mat);
-            m_PhotoUnavailable = EvidenceUI.Label(EvidenceUI.Rect(mat, "Photo unavailable", Vector2.zero, Vector2.one),
-                m_Font, "Фотография недоступна", 20, paper, TextAnchor.MiddleCenter);
-            m_Title = EvidenceUI.Label(EvidenceUI.Rect(m_Detail, "Title", new Vector2(0f, 0.28f), new Vector2(1f, 0.39f), 7, 0, 7, 0),
-                m_Font, "", 26, ink);
+            var body = EvidenceUI.Rect(page, "Evidence detail page", Vector2.zero, Vector2.one, 29, 21, 28, 17);
+            m_Empty = EvidenceUI.Label(EvidenceUI.Rect(body, "Empty state", Vector2.zero, Vector2.one, 12, 12, 12, 12),
+                m_Font, "", 24, ink, TextAnchor.MiddleCenter);
+            m_Empty.fontStyle = FontStyle.Italic;
+            m_Detail = EvidenceUI.Rect(body, "Selected evidence", Vector2.zero, Vector2.one);
+
+            m_Title = EvidenceUI.Label(EvidenceUI.Rect(m_Detail, "Title", new Vector2(0f, .89f), Vector2.one,
+                0, 0, 110, 0), m_Font, "", 29, ink);
             m_Title.fontStyle = FontStyle.Bold;
             m_Title.resizeTextForBestFit = true;
-            m_Title.resizeTextMinSize = 14;
-            m_Title.resizeTextMaxSize = 26;
-            m_Metadata = EvidenceUI.Label(EvidenceUI.Rect(m_Detail, "Metadata", new Vector2(0f, 0.21f),
-                new Vector2(1f, 0.28f), 8, 0, 8, 0), m_Font, "", 15, ink);
+            m_Title.resizeTextMinSize = 17;
+            m_Title.resizeTextMaxSize = 29;
+            m_Metadata = EvidenceUI.Label(EvidenceUI.Rect(m_Detail, "Metadata", new Vector2(0f, .835f),
+                new Vector2(1f, .89f), 1, 0, 1, 0), m_Font, "", 15, new Color32(98, 69, 50, 255));
             m_Metadata.resizeTextForBestFit = true;
-            m_Metadata.resizeTextMinSize = 10;
+            m_Metadata.resizeTextMinSize = 11;
             m_Metadata.resizeTextMaxSize = 15;
+
+            var photoArea = EvidenceUI.Rect(m_Detail, "Photograph area", new Vector2(.015f, .375f),
+                new Vector2(.985f, .813f));
+            var mount = EvidenceUI.Rect(photoArea, "Photograph mount", new Vector2(.5f, .5f), new Vector2(.5f, .5f));
+            m_PhotoMount = mount.gameObject.AddComponent<AspectRatioFitter>();
+            m_PhotoMount.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            var printShadow = EvidenceUI.Rect(mount, "Print shadow", Vector2.zero, Vector2.one, 3, -4, -4, 3);
+            EvidenceUI.Panel(printShadow, new Color32(97, 63, 39, 135));
+            var print = EvidenceUI.Rect(mount, "Print border", Vector2.zero, Vector2.one);
+            EvidenceUI.Panel(print, new Color32(247, 235, 206, 255));
+            var mat = EvidenceUI.Rect(print, "Print area", Vector2.zero, Vector2.one, 9, 21, 9, 8);
+            m_Photo = EvidenceUI.Photo(mat);
+            m_PhotoUnavailable = EvidenceUI.Label(EvidenceUI.Rect(mat, "Photo unavailable", Vector2.zero, Vector2.one),
+                m_Font, "Фотография недоступна", 20, ink, TextAnchor.MiddleCenter);
             m_DescriptionScroll = EvidenceUI.Scroll(EvidenceUI.Rect(m_Detail, "Description scroll", Vector2.zero,
-                new Vector2(1f, 0.2f), 8, 0, 8, 0), 0);
+                new Vector2(1f, .349f), 2, 0, 2, 0), 0);
             m_Description = EvidenceUI.Label(EvidenceUI.Rect(m_DescriptionScroll.content, "Description",
-                Vector2.zero, Vector2.one), m_Font, "", 17, ink, TextAnchor.UpperLeft);
+                Vector2.zero, Vector2.one), m_Font, "", 18, ink, TextAnchor.UpperLeft);
+            m_Description.lineSpacing = 1.12f;
         }
     }
 }

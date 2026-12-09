@@ -17,8 +17,11 @@ namespace SilentHall.Gameplay
             gameObject.AddComponent<LayoutElement>().preferredHeight = 88f;
             var photo = EvidenceUI.Rect(transform, "Polaroid",
                 new Vector2(0f, 0f), new Vector2(0.38f, 1f), 8, 8, 3, 8);
-            EvidenceUI.Panel(photo, new Color32(226, 218, 196, 255));
-            Thumbnail = EvidenceUI.Photo(EvidenceUI.Rect(photo, "Print",
+            var edge = EvidenceUI.Rect(photo, "Print shadow", Vector2.zero, Vector2.one, 1, -2, -2, 1);
+            EvidenceUI.Panel(edge, new Color32(102, 65, 36, 119));
+            var mount = EvidenceUI.Rect(photo, "Print mount", Vector2.zero, Vector2.one, 0, 0, 1, 0);
+            EvidenceUI.Panel(mount, new Color32(247, 235, 206, 255));
+            Thumbnail = EvidenceUI.Photo(EvidenceUI.Rect(mount, "Print",
                 Vector2.zero, Vector2.one, 4, 12, 4, 4));
 
             var title = EvidenceUI.Label(EvidenceUI.Rect(transform, "Title", new Vector2(0.38f, 0.34f),
