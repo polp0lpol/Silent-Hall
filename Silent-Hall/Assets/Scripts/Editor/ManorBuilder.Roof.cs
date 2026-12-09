@@ -203,6 +203,7 @@ namespace SilentHall.EditorTools
 
             var go = Group("MansionRoof", parent);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            FitRoof(go);
             var mr = go.AddComponent<MeshRenderer>();
             mr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(TileMaterialPath);
             if (mr.sharedMaterial == null) throw new System.Exception("Missing material: " + TileMaterialPath);
@@ -211,6 +212,17 @@ namespace SilentHall.EditorTools
             mr.shadowCastingMode = ShadowCastingMode.TwoSided;
             DoubleSidedGI(go);
             return go;
+        }
+
+        static void FitRoof(GameObject roof)
+        {
+            roof.AddComponent<MeshCollider>().sharedMesh = roof.GetComponent<MeshFilter>().sharedMesh;
+            // A thin eave-to-eave lid stops the capsule approaching the one-sided slopes from below.
+            const float depth = 0.2f;
+            Box(roof.transform, "Attic ceiling", new Vector3(0f, UpperCeilTop + depth / 2f, (ZFront + ZBack) / 2f),
+                new Vector3(XOut * 2f, depth, ZFront - ZBack));
+            Box(roof.transform, "Portico ceiling", new Vector3(0f, UpperCeilTop + depth / 2f, (PorticoFrontZ + ZFront) / 2f),
+                new Vector3(XProj * 2f, depth, PorticoFrontZ - ZFront));
         }
 
         /// <summary>

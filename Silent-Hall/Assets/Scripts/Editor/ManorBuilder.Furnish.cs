@@ -82,12 +82,26 @@ namespace SilentHall.EditorTools
             var hb = WorldBounds(host);
             var b = LocalBounds(asset);
             float top = topOverride > 0 ? host.transform.position.y + topOverride : hb.max.y;
+            // The cabinet uprights protrude above the surface that actually supports the props.
+            if (host.name.EndsWith("_drawer_cabinet"))
+                top = host.transform.TransformPoint(Vector3.up * 1.755f).y;
             var p = host.transform.position + host.transform.rotation * new Vector3(dx, 0f, dz);
             p.y = top - b.min.y * scale + 0.002f;
             var go = Spawn(asset, s_Furn, p, host.transform.eulerAngles.y + yaw, Vector3.one * scale);
             go.name = host.name + "_" + go.name;
             MakeStatic(go, StaticKind.SmallProp);
             return go;
+        }
+
+        // Use the surface of one LOD. A single enclosing box also fills the space
+        // above the mattress up to the highest point of the headboard or canopy.
+        static void FitBed(GameObject bed)
+        {
+            foreach (var filter in bed.GetComponentsInChildren<MeshFilter>())
+            {
+                if (!filter.sharedMesh || (filter.name.Contains("_LOD") && !filter.name.EndsWith("_LOD0"))) continue;
+                filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+            }
         }
 
         static Bounds WorldBounds(GameObject go)
@@ -338,7 +352,7 @@ namespace SilentHall.EditorTools
             var swt = C(r, 10.7f, -2.25f, 0f, Ph("small_wooden_table_01"));
             On(swt, Ph("chess_set"), 0f, 0f, 15f, 0.8f);
             var dc = W(r, 'F', 13.35f, Ph("drawer_cabinet"), 0f, 0.03f, 0f, 0.85f);
-            On(dc, Ph("brass_candleholders"), 0f, 0f, 0f, 0.55f, 1.755f * 0.85f);
+            On(dc, Ph("brass_candleholders"), 0f, 0f, 0f, 0.55f);
             H(r, 'B', 9.85f, 2.05f, Ph("wall_clock"), 1.2f);
             H(r, 'B', 13.4f, 1.7f, Ph("hanging_picture_frame_02"), 1.1f);
             Carpet(r, 11.65f, -1.2f, 90f, scale: new Vector3(0.9f, 1f, 0.9f));
@@ -465,7 +479,7 @@ namespace SilentHall.EditorTools
 
             // ------------------------------------------------ Гостевая спальня
             r = R("Guest1");
-            W(r, 'R', -1.0f, Ph("old_bed_frame"), 0f, 0.03f, 0f);
+            FitBed(W(r, 'R', -1.0f, Ph("old_bed_frame"), collider: false));
             var ns = W(r, 'R', 0.35f, Ph("painted_wooden_nightstand"));
             LampLight(On(ns, oil, 0f, 0f, 0f, 0.85f), 0.4f, 3.8f, 0.7f);
             var wd = W(r, 'L', -1.0f, Ph("vintage_wooden_drawer_01"), 0f, 0.03f, 0f, 0.7f);
@@ -482,7 +496,8 @@ namespace SilentHall.EditorTools
 
             // ------------------------------------------------ Спальня хозяина
             r = R("Master");
-            var bed = W(r, 'L', -1.25f, Ph("GothicBed_01"), 0f, 0.03f, 0f);
+            var bed = W(r, 'L', -1.25f, Ph("GothicBed_01"), collider: false);
+            FitBed(bed);
             var n1 = W(r, 'L', -2.45f, Ph("ClassicNightstand_01"), 0f, 0.03f, 0f, 0.9f);
             var n2 = W(r, 'L', -0.05f, Ph("ClassicNightstand_01"), 0f, 0.03f, 0f, 0.9f);
             LampLight(On(n1, oil, 0f, 0f, 0f, 0.85f), 0.4f, 3.8f, 0.7f);
@@ -550,7 +565,7 @@ namespace SilentHall.EditorTools
 
             // ------------------------------------------------ Вторая гостевая
             r = R("Guest2");
-            W(r, 'F', -11.9f, Ph("vintage_day_bed"));
+            FitBed(W(r, 'F', -11.9f, Ph("vintage_day_bed"), collider: false));
             var ns2 = W(r, 'F', -13.55f, Ph("ClassicNightstand_01"), 0f, 0.03f, 0f, 0.9f);
             LampLight(On(ns2, oil, 0f, 0f, 0f, 0.85f), 0.4f, 3.8f, 0.65f);
             C(r, -10.0f, -6.0f, 210f, paintChair);

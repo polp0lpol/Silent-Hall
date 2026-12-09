@@ -453,8 +453,8 @@ namespace SilentHall.EditorTools
         static void BuildStairs(Transform parent, Material hallWall)
         {
             var g = Group("Staircase", parent).transform;
-            StairSections(g, "Flight1", new Vector3(0.75f, GroundY, StairFoot), new Vector3(0.75f, LandingY, LandingZ), 0f);
-            StairSections(g, "Flight2", new Vector3(-0.75f, LandingY, LandingZ), new Vector3(-0.75f, UpperY, StairFoot), 180f);
+            StairFlight(g, "Flight1", new Vector3(0.75f, GroundY, StairFoot), new Vector3(0.75f, LandingY, LandingZ));
+            StairFlight(g, "Flight2", new Vector3(-0.75f, LandingY, LandingZ), new Vector3(-0.75f, UpperY, StairFoot));
 
             // landing slab (coffered module seen from below) + floor boards on top
             Ceiling(g, "LandingSlab", -StairX, StairX, ZBack, LandingZ, LandingY - 0.01f);
@@ -468,10 +468,6 @@ namespace SilentHall.EditorTools
             Box(g, "PierCollider", new Vector3(0f, (GroundY + pierTop) * 0.5f, (ZBack + LandingZ) * 0.5f),
                 new Vector3(StairX * 2f, pierTop - GroundY, LandingZ - ZBack));
 
-            // walkable ramps (the visual steps are tall, the collider keeps walking smooth)
-            Ramp(g, "Flight1Ramp", new Vector3(0.75f, GroundY, StairFoot + 0.05f), new Vector3(0.75f, LandingY, LandingZ + 0.45f), 1.36f);
-            Ramp(g, "Flight2Ramp", new Vector3(-0.75f, LandingY, LandingZ + 0.45f), new Vector3(-0.75f, UpperY, StairFoot - 0.05f), 1.36f);
-
             // invisible guards along open stair sides (jump-proof)
             float gh = 1.6f;
             Box(g, "GuardF1Outer", new Vector3(StairX + 0.03f, GroundY + 2.2f, (StairFoot + LandingZ) * 0.5f), new Vector3(0.06f, 4.4f, StairFoot - LandingZ));
@@ -479,8 +475,6 @@ namespace SilentHall.EditorTools
             Box(g, "GuardF2Outer", new Vector3(-StairX - 0.03f, LandingY + 1.5f, (StairFoot + LandingZ) * 0.5f), new Vector3(0.06f, 3f, StairFoot - LandingZ));
             Box(g, "GuardLandingE", new Vector3(StairX + 0.03f, LandingY + gh * 0.5f, (ZBack + LandingZ) * 0.5f), new Vector3(0.06f, gh, LandingZ - ZBack));
             Box(g, "GuardLandingW", new Vector3(-StairX - 0.03f, LandingY + gh * 0.5f, (ZBack + LandingZ) * 0.5f), new Vector3(0.06f, gh, LandingZ - ZBack));
-            foreach (var bc in g.GetComponentsInChildren<BoxCollider>())
-                if (bc.name.Contains("Ramp")) bc.gameObject.AddComponent<SurfaceTag>().kind = SurfaceKind.Wood;
         }
 
         static void PierFace(Transform parent, bool alongZ, float line, float a, float b, float top, Material wall)
@@ -512,17 +506,34 @@ namespace SilentHall.EditorTools
             }
         }
 
-        static void StairSections(Transform parent, string name, Vector3 start, Vector3 end, float yaw)
+        static void StairFlight(Transform parent, string name, Vector3 start, Vector3 end)
         {
-            // Each module rises 1 m to its last tread. The rail extends another 1.1 m above it.
-            Vector3 half = (end - start) * 0.5f;
-            Vector3 scale = new Vector3(-1.4f / 1.156f, half.y / 1.00022f, Mathf.Abs(half.z) / 1.76369f);
-            for (int i = 0; i < 2; i++)
+            const int count = 12;
+            const float width = 1.4f;
+            var boards = new List<CombineInstance>();
+            var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+            void Board(Vector3 center, Vector3 size, Quaternion rotation) =>
+                boards.Add(new CombineInstance { mesh = cube, transform = Matrix4x4.TRS(center, rotation, size) });
+            Vector3 stride = (end - start) / count;
+            Vector3 outer = Vector3.right * Mathf.Sign(start.x) * (width / 2f - 0.045f);
+            for (int i = 0; i < count; i++)
             {
-                var part = Spawn("Sketchfab/WoodenStairs/StairFlight.fbx", parent, start + i * half, yaw, scale,
-                    i == 0 ? name : name + "Upper");
-                MakeStatic(part, StaticKind.Architecture);
+                var middle = start + stride * (i + 0.5f);
+                Board(middle, new Vector3(width, stride.y, Mathf.Abs(stride.z)), Quaternion.identity);
+                if (i % 2 == 0)
+                    Board(middle + outer + Vector3.up * 0.45f, new Vector3(0.055f, 0.95f, 0.055f), Quaternion.identity);
             }
+            var slope = Quaternion.LookRotation(end - start);
+            float length = Vector3.Distance(start, end);
+            var mid = (start + end) / 2f;
+            Board(mid - Vector3.up * 0.12f, new Vector3(width, 0.20f, length), slope);
+            Board(end + outer + Vector3.up * 0.45f, new Vector3(0.065f, 0.9f, 0.065f), Quaternion.identity);
+            Board(mid + outer + Vector3.up * 0.91f, new Vector3(0.09f, 0.08f, length), slope);
+            SaveFinishMesh(parent, name, boards, AssetDatabase.LoadAssetAtPath<Material>(MaterialsDir + "/Floor_Planks.mat"));
+            // Until the next bake, sample the same room probes as the surrounding wooden furniture.
+            MakeStatic(parent.Find(name).gameObject, StaticKind.Prop);
+            Ramp(parent, name + "Ramp", start, end, width);
+            parent.Find(name + "Ramp").gameObject.AddComponent<SurfaceTag>().kind = SurfaceKind.Wood;
         }
 
         static void Ramp(Transform parent, string name, Vector3 from, Vector3 to, float width)

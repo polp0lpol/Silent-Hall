@@ -404,8 +404,30 @@ namespace SilentHall.EditorTools
                     lightmapColor = Color.white
                 });
             }
+            KeepCanopiesOffPath(data, trees);
             data.SetTreeInstances(trees.ToArray(), true);
             Debug.Log($"[ManorBuilder] terrain trees: {trees.Count}");
+        }
+
+        const float ForestCorridorHalfWidth = 4.4f;
+
+        static float CanopyRadius(string path)
+        {
+            var bounds = LocalBounds(path);
+            float x = Mathf.Max(Mathf.Abs(bounds.min.x), Mathf.Abs(bounds.max.x));
+            float z = Mathf.Max(Mathf.Abs(bounds.min.z), Mathf.Abs(bounds.max.z));
+            return new Vector2(x, z).magnitude;
+        }
+
+        static void KeepCanopiesOffPath(TerrainData data, List<TreeInstance> trees)
+        {
+            var radii = data.treePrototypes.Select(p => CanopyRadius(AssetDatabase.GetAssetPath(p.prefab))).ToArray();
+            trees.RemoveAll(tree =>
+            {
+                var p = tree.position;
+                float distance = PathDistance(TerrainX0 + p.x * TerrainSize, TerrainZ0 + p.z * TerrainSize, out _);
+                return distance < ForestCorridorHalfWidth + radii[tree.prototypeIndex] * tree.widthScale;
+            });
         }
 
         static void PaintGrass()
@@ -535,7 +557,10 @@ namespace SilentHall.EditorTools
             {
                 float dm = PathDistance(p.x, p.y, out _);
                 if (dm < 3.6f || dm > 18f) continue;
-                var o = Ground(k_Dead[k++ % k_Dead.Length], g, p.x, p.y, R() * 360f, Mathf.Lerp(1.0f, 1.3f, R()), StaticKind.Vegetation, 0.1f);
+                string model = k_Dead[k++ % k_Dead.Length];
+                float yaw = R() * 360f, scale = Mathf.Lerp(1.0f, 1.3f, R());
+                if (dm < ForestCorridorHalfWidth + CanopyRadius(model) * scale) continue;
+                var o = Ground(model, g, p.x, p.y, yaw, scale, StaticKind.Vegetation, 0.1f);
                 var cap = o.AddComponent<CapsuleCollider>();
                 cap.radius = 0.3f;
                 cap.height = 6f;
@@ -547,7 +572,7 @@ namespace SilentHall.EditorTools
         static void BuildBoundaries(Transform parent)
         {
             var g = Group("Boundaries", parent).transform;
-            const float off = 4.4f, height = 14f, capBack = 2.5f;
+            const float off = ForestCorridorHalfWidth, height = 14f, capBack = 2.5f;
             var s0 = s_Path[0];
             var d0 = (s0 - s_Path[3]).normalized;      // backwards from the spawn
             var sd = new Vector2(d0.y, -d0.x);
