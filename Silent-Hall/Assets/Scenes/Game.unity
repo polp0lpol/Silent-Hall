@@ -4757,9 +4757,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ed26b9d6da2dfaa48be04716431ffa11, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -4768,6 +4780,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -7966,9 +7982,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 2d0aa8c848721754a801bd655fbefa7a, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -7977,6 +8005,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -9991,9 +10023,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 67c7439aed3a7174faf6b54bc247fd25, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -10002,6 +10046,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -10958,9 +11006,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -10969,6 +11029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -15622,9 +15686,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 4618bdff91673904a93819d669d79a70, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -15633,6 +15709,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -22032,9 +22112,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 67c7439aed3a7174faf6b54bc247fd25, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33acd39cede0cb047a87f6d23b481ecf, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -22043,6 +22135,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -37234,9 +37330,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 3d64263417834f140bcaea63ba2671df, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -37245,6 +37353,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -40331,9 +40443,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 3d64263417834f140bcaea63ba2671df, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -40342,6 +40466,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -42313,9 +42441,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 67c7439aed3a7174faf6b54bc247fd25, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -42324,6 +42464,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -44350,9 +44494,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 2d0aa8c848721754a801bd655fbefa7a, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -44361,6 +44517,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -48714,9 +48874,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -48725,6 +48897,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -54120,9 +54296,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6b8dd2b6f11ba104fbcfb0fd6dd54a5a, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -54131,6 +54319,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -56559,9 +56751,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -56570,6 +56774,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -59214,9 +59422,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -59225,6 +59445,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -76747,9 +76971,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 33acd39cede0cb047a87f6d23b481ecf, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -76758,6 +76994,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -78829,9 +79069,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ae9d0511cad990b4d9e766ef9e690a6e, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -78840,6 +79092,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -91347,9 +91603,21 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b9d7ce3a124d87e4d95d8ef3ecb058d2, type: 2}
+      objectReference: {fileID: 2100000, guid: 33e8beaa16bb84a4ea6fed290b5539ad, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d489e646ba3e9af448b61fa7161a44a6, type: 2}
+    - target: {fileID: -4897732323685117858, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c48db7d52ffe95449e971e813a1b276, type: 2}
     - target: {fileID: -3111565609762313623, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -91358,6 +91626,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 8922838255400675590, guid: 44addc352a4e36d4e9f07aa8ecf74c80, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 15a173e64a5e86144ab43e6c7c45a990, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

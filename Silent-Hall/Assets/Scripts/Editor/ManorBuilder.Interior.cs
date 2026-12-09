@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using SilentHall.Gameplay;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace SilentHall.EditorTools
@@ -398,6 +400,80 @@ namespace SilentHall.EditorTools
             return door;
         }
 
+        const string DoorFrameSplitPath = GeneratedDir + "/ClassicDoorFrame_SidedCase.asset";
+
+        /// <summary>
+        /// The wall strips of the door module beside and above the frame are one submesh for both sides, so a single
+        /// material showed through in every room (a pale plaster insert between the wallpaper and the dark wood). The
+        /// frame mesh is split once into the strips facing the module front, the strips facing the back and the wood;
+        /// each side gets the wallpaper of the room it faces, the edges of the strips join the wood.
+        /// </summary>
+        static void DoorCaseToRooms(Door door, int level)
+        {
+            var module = door.transform;
+            var fwd = module.forward;
+            var lineCenter = module.position + fwd * 0.1275f;
+            var front = FindRoom(level, lineCenter.x + fwd.x * 0.45f, lineCenter.z + fwd.z * 0.45f);
+            var back = FindRoom(level, lineCenter.x - fwd.x * 0.45f, lineCenter.z - fwd.z * 0.45f);
+            var frame = module.Find("Frame");
+            var mf = frame.GetComponent<MeshFilter>();
+            var mr = frame.GetComponent<MeshRenderer>();
+            mf.sharedMesh = SidedFrameMesh(mf.sharedMesh, frame.InverseTransformDirection(fwd));
+            var wood = mr.sharedMaterials.First(m => m != null && m.name.StartsWith("ClassicWalls_wood"));
+            mr.sharedMaterials = new[] { front.wall, back.wall, wood };
+        }
+
+        static Mesh SidedFrameMesh(Mesh source, Vector3 localFront)
+        {
+            if (source.name.EndsWith("_SidedCase")) return source;
+            var saved = AssetDatabase.LoadAssetAtPath<Mesh>(DoorFrameSplitPath);
+            if (saved != null) return saved;
+            var mesh = Object.Instantiate(source);
+            mesh.name = source.name + "_SidedCase";
+            var v = mesh.vertices;
+            var caseTris = mesh.GetTriangles(0);
+            var woodTris = new List<int>(mesh.GetTriangles(1));
+            var frontTris = new List<int>();
+            var backTris = new List<int>();
+            for (int t = 0; t < caseTris.Length; t += 3)
+            {
+                var n = Vector3.Cross(v[caseTris[t + 1]] - v[caseTris[t]], v[caseTris[t + 2]] - v[caseTris[t]]).normalized;
+                float d = Vector3.Dot(n, localFront.normalized);
+                var list = d > 0.7f ? frontTris : d < -0.7f ? backTris : woodTris;
+                list.Add(caseTris[t]); list.Add(caseTris[t + 1]); list.Add(caseTris[t + 2]);
+            }
+            mesh.subMeshCount = 3;
+            mesh.SetTriangles(frontTris, 0);
+            mesh.SetTriangles(backTris, 1);
+            mesh.SetTriangles(woodTris, 2);
+            mesh.RecalculateBounds();
+            EnsureDir(GeneratedDir);
+            AssetDatabase.CreateAsset(mesh, DoorFrameSplitPath);
+            return mesh;
+        }
+
+        /// <summary>Gives the interior doors of the saved Game scene their rooms' wallpaper on the door case (no rebuild).</summary>
+        public static string FixDoorCases()
+        {
+            var scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+            DefineRooms();
+            AssetDatabase.DeleteAsset(DoorFrameSplitPath);
+            var sb = new StringBuilder();
+            foreach (var door in Object.FindObjectsByType<Door>(FindObjectsSortMode.None).OrderBy(d => d.name).ThenBy(d => d.transform.position.x))
+            {
+                var mr = door.transform.Find("Frame")?.GetComponent<MeshRenderer>();
+                if (mr == null || !mr.sharedMaterials.Any(m => m != null && (m.name == "Wall_DoorCase" || m.name.StartsWith("Wall_") && mr.sharedMaterials.Length == 3)))
+                    continue;
+                int level = door.transform.position.y > (GroundY + UpperY) * 0.5f ? 1 : 0;
+                DoorCaseToRooms(door, level);
+                sb.AppendLine($"{door.transform.parent.name} at {door.transform.position:F2}: {string.Join(" / ", mr.sharedMaterials.Select(m => m.name))}");
+            }
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            return sb.ToString();
+        }
+
         static void AddLocalBox(Transform parent, string name, Vector3 localCenter, Vector3 size)
         {
             var go = new GameObject(name);
@@ -421,7 +497,8 @@ namespace SilentHall.EditorTools
                 PanelRun(g, level, alongX, line, cur, d - DoorW * 0.5f, y0, h);
                 var center = alongX ? new Vector3(d, y0, line) : new Vector3(line, y0, d);
                 float yaw = (alongX ? 0f : 90f) + (level == 1 ? 180f : 0f);
-                BuildDoor(g, "Door", center, yaw, h / PanelH, s_DoorCase);
+                var door = BuildDoor(g, "Door", center, yaw, h / PanelH, s_DoorCase);
+                DoorCaseToRooms(door, level);
                 cur = d + DoorW * 0.5f;
             }
             PanelRun(g, level, alongX, line, cur, b, y0, h);

@@ -124,6 +124,8 @@ namespace SilentHall.EditorTools
 
         public static void AddFlashlight() => Guarded(ManorBuilder.AddFlashlight);
 
+        public static void FixDoorCases() => Guarded(ManorBuilder.FixDoorCases);
+
         /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project).</summary>
         public static void BuildPlayer()
         {
