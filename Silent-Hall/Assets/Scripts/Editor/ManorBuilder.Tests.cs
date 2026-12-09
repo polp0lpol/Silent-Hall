@@ -131,6 +131,16 @@ namespace SilentHall.EditorTools
                 var end = Escape(G(s0.x, s0.y), back, 6f);
                 if (PathDistance(end.x, end.z, out int ni) > 4.9f || Vector2.Distance(new Vector2(end.x, end.z), s_Path[0]) > 3.2f)
                 { esc++; sb.AppendLine($"FAIL escape behind spawn: ended {end}"); }
+                // diagonally backwards into the corners between the side walls and the cap (the cut-off forest is behind)
+                var side = new Vector3(back.z, 0f, -back.x);
+                foreach (float sgn in new[] { -1f, 1f })
+                {
+                    tried++;
+                    var dir = (back + side * sgn * 1.4f).normalized;
+                    end = Escape(G(s0.x, s0.y), dir, 6f);
+                    if (PathDistance(end.x, end.z, out _) > 4.9f || Vector2.Distance(new Vector2(end.x, end.z), s_Path[0]) > 5.6f)
+                    { esc++; sb.AppendLine($"FAIL escape into the corner behind spawn ({sgn}): ended {end}"); }
+                }
             }
             foreach (var (pos, dir) in new[]
             {

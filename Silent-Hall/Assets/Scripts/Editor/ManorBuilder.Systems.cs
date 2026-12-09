@@ -559,14 +559,20 @@ namespace SilentHall.EditorTools
 
         // ---------------------------------------------------------------- player
 
-        static (FirstPersonController, Camera) BuildPlayer(Transform parent)
+        /// <summary>Spawn on the path centre at its second sample, facing along the path (towards the gate).</summary>
+        static void ComputeSpawn()
         {
             int start = 1;
             var p0 = s_Path[start];
             var p1 = s_Path[Mathf.Min(s_Path.Count - 1, start + 6)];
             SpawnPosition = new Vector3(p0.x, H(p0.x, p0.y) + 0.08f, p0.y);
-            var fwd = new Vector3(p1.x - p0.x, 0f, p1.y - p0.y).normalized;
-            SpawnForward = fwd;
+            SpawnForward = new Vector3(p1.x - p0.x, 0f, p1.y - p0.y).normalized;
+        }
+
+        static (FirstPersonController, Camera) BuildPlayer(Transform parent)
+        {
+            ComputeSpawn();
+            var fwd = SpawnForward;
 
             var player = new GameObject("PlayerCharacter");
             player.transform.SetParent(parent, false);

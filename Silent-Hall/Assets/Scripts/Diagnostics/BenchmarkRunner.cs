@@ -33,8 +33,7 @@ namespace SilentHall.Diagnostics
         {
             ("Forest path", new[]
             {
-                new P(14.8f, 151.5f), new P(10f, 140f), new P(0f, 128f), new P(-9f, 116f), new P(-11f, 103f), new P(-4f, 90f),
-                new P(7f, 79f), new P(10f, 66f), new P(5f, 54f), new P(0.4f, 47f), new P(0f, 41.5f)
+                new P(-8.56f, 96.82f), new P(-4f, 90f), new P(7f, 79f), new P(10f, 66f), new P(5f, 54f), new P(0.4f, 47f), new P(0f, 41.5f)
             }),
             ("Grounds", new[]
             {

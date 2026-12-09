@@ -20,10 +20,33 @@ namespace SilentHall.EditorTools
             new Vector2(0f, 43.5f), new Vector2(0f, 41f)
         };
 
-        static List<Vector2> s_Path;          // sampled every ~1 m
+        /// <summary>
+        /// Walkable forest path in front of the gate, measured along the path from the spawn to the fence line. The curve
+        /// above is 127.5 m long from its first sample; only its last part is used, so the walk is half as long and the
+        /// spawn sits in the bend south-east of (-11, 103). Everything that follows the path (terrain trough, dirt, grass,
+        /// trees, dressing, invisible walls, probes, spawn) is built from the shortened samples.
+        /// </summary>
+        public const float ForestWalk = 64f;
+
+        static List<Vector2> s_Path;          // sampled every ~1 m; [0] is just behind the spawn, [1] the spawn
         public static Vector3 SpawnPosition, SpawnForward;
 
         static List<Vector2> SamplePath()
+        {
+            var pts = SampleFullPath();
+            int gate = pts.FindIndex(p => p.y <= GardenZ1);
+            int start = gate;
+            float walk = 0f;
+            while (start > 1 && walk < ForestWalk)
+            {
+                walk += Vector2.Distance(pts[start - 1], pts[start]);
+                start--;
+            }
+            // one sample behind the spawn closes the path (cap wall, spawn direction)
+            return pts.GetRange(start - 1, pts.Count - start + 1);
+        }
+
+        static List<Vector2> SampleFullPath()
         {
             var pts = new List<Vector2>();
             var c = k_PathControl;
@@ -45,15 +68,17 @@ namespace SilentHall.EditorTools
             return pts;
         }
 
-        static float PathDistance(float x, float z, out int nearest)
+        static float PathDistance(float x, float z, out int nearest) => PolylineDistance(s_Path, x, z, out nearest);
+
+        static float PolylineDistance(List<Vector2> line, float x, float z, out int nearest)
         {
             float best = float.MaxValue;
             nearest = 0;
             var p = new Vector2(x, z);
-            for (int i = 0; i < s_Path.Count - 1; i++)
+            for (int i = 0; i < line.Count - 1; i++)
             {
-                var a = s_Path[i];
-                var b = s_Path[i + 1];
+                var a = line[i];
+                var b = line[i + 1];
                 var ab = b - a;
                 float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-5f, ab.sqrMagnitude));
                 float d = (a + ab * t - p).sqrMagnitude;
@@ -130,16 +155,7 @@ namespace SilentHall.EditorTools
             var data = new TerrainData();
             data.heightmapResolution = 257;
             data.size = new Vector3(TerrainSize, TerrainHeight, TerrainSize);
-            int res = data.heightmapResolution;
-            var hts = new float[res, res];
-            for (int j = 0; j < res; j++)
-            for (int i = 0; i < res; i++)
-            {
-                float x = TerrainX0 + i / (float)(res - 1) * TerrainSize;
-                float z = TerrainZ0 + j / (float)(res - 1) * TerrainSize;
-                hts[j, i] = Mathf.Clamp01((GroundHeight(x, z) - TerrainY0) / TerrainHeight);
-            }
-            data.SetHeights(0, 0, hts);
+            WriteHeights(data);
 
             // 0 lawn, 1 forest floor, 2 dirt path, 3 gravel, 4 paving, 5 leaf litter
             var layers = new[]
@@ -149,17 +165,7 @@ namespace SilentHall.EditorTools
             };
             data.terrainLayers = layers;
             data.alphamapResolution = 512;
-            int ar = data.alphamapResolution;
-            var al = new float[ar, ar, layers.Length];
-            for (int j = 0; j < ar; j++)
-            for (int i = 0; i < ar; i++)
-            {
-                float x = TerrainX0 + (i + 0.5f) / ar * TerrainSize;
-                float z = TerrainZ0 + (j + 0.5f) / ar * TerrainSize;
-                var w = SurfaceWeights(x, z);
-                for (int k = 0; k < layers.Length; k++) al[j, i, k] = w[k];
-            }
-            data.SetAlphamaps(0, 0, al);
+            WriteSurface(data);
 
             EnsureDir("Assets/Scenes/Game");
             string dpath = "Assets/Scenes/Game/GameTerrain.asset";
@@ -189,6 +195,37 @@ namespace SilentHall.EditorTools
             if (sp != null) { sp.floatValue = 0.08f; so.ApplyModifiedPropertiesWithoutUndo(); }
             s_Terrain = t;
             return go;
+        }
+
+        /// <summary>Heightmap from GroundHeight (forest noise, flat path trough along s_Path, level grounds).</summary>
+        static void WriteHeights(TerrainData data)
+        {
+            int res = data.heightmapResolution;
+            var hts = new float[res, res];
+            for (int j = 0; j < res; j++)
+            for (int i = 0; i < res; i++)
+            {
+                float x = TerrainX0 + i / (float)(res - 1) * TerrainSize;
+                float z = TerrainZ0 + j / (float)(res - 1) * TerrainSize;
+                hts[j, i] = Mathf.Clamp01((GroundHeight(x, z) - TerrainY0) / TerrainHeight);
+            }
+            data.SetHeights(0, 0, hts);
+        }
+
+        /// <summary>Splat weights of the terrain layers from SurfaceWeights.</summary>
+        static void WriteSurface(TerrainData data)
+        {
+            int ar = data.alphamapResolution, n = data.alphamapLayers;
+            var al = new float[ar, ar, n];
+            for (int j = 0; j < ar; j++)
+            for (int i = 0; i < ar; i++)
+            {
+                float x = TerrainX0 + (i + 0.5f) / ar * TerrainSize;
+                float z = TerrainZ0 + (j + 0.5f) / ar * TerrainSize;
+                var w = SurfaceWeights(x, z);
+                for (int k = 0; k < n; k++) al[j, i, k] = w[k];
+            }
+            data.SetAlphamaps(0, 0, al);
         }
 
         static float[] SurfaceWeights(float x, float z)
@@ -318,9 +355,18 @@ namespace SilentHall.EditorTools
             }
             var data = s_Terrain.terrainData;
             data.treePrototypes = protos.ToArray();
+            PlaceTrees(data, firIdx, deadIdx);
+        }
+
+        /// <summary>Tree instances around the path and the grounds (the prototypes must already be on the terrain).</summary>
+        static void PlaceTrees(TerrainData data, List<int> firIdx, List<int> deadIdx)
+        {
             var trees = new List<TreeInstance>();
             var rng = new System.Random(77);
             float R() => (float)rng.NextDouble();
+            // density follows the whole curve, so the forest behind the spawn (where the curve continues) stays as thick
+            // as along the walk and closes the view; only the walkable part is kept clear
+            var curve = SampleFullPath();
 
             for (float z = TerrainZ0 + 4f; z < TerrainZ0 + TerrainSize - 4f; z += 2.6f)
             for (float x = TerrainX0 + 4f; x < TerrainX0 + TerrainSize - 4f; x += 2.6f)
@@ -329,7 +375,7 @@ namespace SilentHall.EditorTools
                 if (InGarden(px, pz, 3.5f)) continue;
                 float dp = PathDistance(px, pz, out _);
                 float dg = GardenDistance(px, pz);
-                float near = Mathf.Min(dp, dg);
+                float near = Mathf.Min(PolylineDistance(curve, px, pz, out _), dg);
                 if (dp < 3.4f) continue;
                 // spawn clearing and fog-hidden far forest are sparser
                 float density = near < 14f ? 0.62f : near < 30f ? 0.4f : near < 60f ? 0.2f : 0.07f;
@@ -373,9 +419,16 @@ namespace SilentHall.EditorTools
             }).ToArray();
             data.detailPrototypes = protos;
             data.SetDetailResolution(512, 32);
+            PaintGrassMaps(data);
+        }
+
+        /// <summary>Density maps of the five grass layers set up by PaintGrass.</summary>
+        static void PaintGrassMaps(TerrainData data)
+        {
+            int layers = data.detailPrototypes.Length;
             int res = data.detailResolution;
-            var maps = new int[grass.Length][,];
-            for (int k = 0; k < grass.Length; k++) maps[k] = new int[res, res];
+            var maps = new int[layers][,];
+            for (int k = 0; k < layers; k++) maps[k] = new int[res, res];
             var rng = new System.Random(5);
             for (int j = 0; j < res; j++)
             for (int i = 0; i < res; i++)
@@ -407,7 +460,7 @@ namespace SilentHall.EditorTools
                     maps[3][j, i] = n > 0.72f ? 1 : 0;
                 }
             }
-            for (int k = 0; k < grass.Length; k++) data.SetDetailLayer(0, 0, k, maps[k]);
+            for (int k = 0; k < layers; k++) data.SetDetailLayer(0, 0, k, maps[k]);
         }
 
         // ---------------------------------------------------------------- forest path dressing & boundaries
@@ -448,27 +501,30 @@ namespace SilentHall.EditorTools
                     else if (roll < 0.53f)
                     {
                         var q = p + side * sgn * 1.5f;
-                        var o = Ground("Sketchfab/MossyLog/MossyLog.fbx", g, q.x, q.y, Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg + 90f + Rnd(-25f, 25f), Mathf.Lerp(0.9f, 1.3f, R()), StaticKind.Prop, 0.12f);
+                        var o = Ground("Sketchfab/MossyLog/MossyLog.fbx", g, q.x, q.y, Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg + 90f + Mathf.Lerp(-25f, 25f, R()), Mathf.Lerp(0.9f, 1.3f, R()), StaticKind.Prop, 0.12f);
                         FitBox(o, 0.85f);
                     }
                     else if (roll < 0.57f)
                     {
                         var q = p + side * sgn * 2.2f;
-                        var o = Ground(Ph("dead_tree_trunk"), g, q.x, q.y, Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg + 90f + Rnd(-30f, 30f), Mathf.Lerp(0.9f, 1.3f, R()), StaticKind.Prop, 0.08f);
+                        var o = Ground(Ph("dead_tree_trunk"), g, q.x, q.y, Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg + 90f + Mathf.Lerp(-30f, 30f, R()), Mathf.Lerp(0.9f, 1.3f, R()), StaticKind.Prop, 0.08f);
                     }
                 }
             }
-            // a few large mossy rock sets well off the path and some dead firs as landmarks
+            // a few large mossy rock sets well off the path and some dead firs as landmarks (only those along the walk)
             var rocks = new[] { (new Vector2(-17f, 120f), 30f), (new Vector2(14f, 96f), 200f), (new Vector2(-14f, 72f), 120f), (new Vector2(20f, 140f), 80f) };
             foreach (var (p, yaw) in rocks)
             {
-                var o = Ground(Ph(R() > 0.5f ? "rock_moss_set_01" : "rock_moss_set_02"), g, p.x, p.y, yaw, 0.9f, StaticKind.Prop, 0.35f);
+                bool set1 = R() > 0.5f;
+                if (PathDistance(p.x, p.y, out _) > 18f) continue;
+                var o = Ground(Ph(set1 ? "rock_moss_set_01" : "rock_moss_set_02"), g, p.x, p.y, yaw, 0.9f, StaticKind.Prop, 0.35f);
             }
             var deadMarks = new[] { new Vector2(-5.2f, 131f), new Vector2(-13.5f, 109f), new Vector2(3.8f, 85f), new Vector2(13.6f, 70f), new Vector2(-4.5f, 57f) };
             int k = 0;
             foreach (var p in deadMarks)
             {
-                if (PathDistance(p.x, p.y, out _) < 3.6f) continue;
+                float dm = PathDistance(p.x, p.y, out _);
+                if (dm < 3.6f || dm > 18f) continue;
                 var o = Ground(k_Dead[k++ % k_Dead.Length], g, p.x, p.y, R() * 360f, Mathf.Lerp(1.0f, 1.3f, R()), StaticKind.Vegetation, 0.1f);
                 var cap = o.AddComponent<CapsuleCollider>();
                 cap.radius = 0.3f;
@@ -481,10 +537,15 @@ namespace SilentHall.EditorTools
         static void BuildBoundaries(Transform parent)
         {
             var g = Group("Boundaries", parent).transform;
-            const float off = 4.4f, height = 14f;
+            const float off = 4.4f, height = 14f, capBack = 2.5f;
+            var s0 = s_Path[0];
+            var d0 = (s0 - s_Path[3]).normalized;      // backwards from the spawn
+            var sd = new Vector2(d0.y, -d0.x);
             foreach (int sgn in new[] { -1, 1 })
             {
                 var pts = new List<Vector2>();
+                // the side walls start at the cap line behind the spawn, so there is no gap at the corners
+                pts.Add(s0 + d0 * capBack - sd * sgn * off);
                 for (int i = 0; i < s_Path.Count; i += 2)
                 {
                     var a = s_Path[Mathf.Max(0, i - 1)];
@@ -500,12 +561,8 @@ namespace SilentHall.EditorTools
                 pts.Add(new Vector2(last.x, GardenZ1 + 0.2f));
                 for (int i = 0; i < pts.Count - 1; i++) WallSegment(g, pts[i], pts[i + 1], height);
             }
-            // cap behind the spawn point
-            var s0 = s_Path[0];
-            var s1 = s_Path[3];
-            var d0 = (s0 - s1).normalized;
-            var sd = new Vector2(d0.y, -d0.x);
-            WallSegment(g, s0 + d0 * 2.5f - sd * (off + 0.5f), s0 + d0 * 2.5f + sd * (off + 0.5f), height);
+            // cap behind the spawn point: the cut-off forest behind it is not reachable
+            WallSegment(g, s0 + d0 * capBack - sd * (off + 0.5f), s0 + d0 * capBack + sd * (off + 0.5f), height);
 
             // grounds: front fence line (gap at the gate), sides and back
             float zf = GardenZ1 + 0.15f;

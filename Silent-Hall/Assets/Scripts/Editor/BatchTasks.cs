@@ -112,6 +112,9 @@ namespace SilentHall.EditorTools
 
         public static void RunTests() => Guarded(ManorBuilder.RunSceneTests);
 
+        /// <summary>Applies the forest path layout (terrain, trees, grass, props, walls, spawn) to the saved Game scene.</summary>
+        public static void UpdateForest() => Guarded(ManorBuilder.UpdateForest);
+
         /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project).</summary>
         public static void BuildPlayer()
         {
