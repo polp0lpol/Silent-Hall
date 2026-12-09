@@ -3414,8 +3414,8 @@ MonoBehaviour:
   outdoorLowPass: {fileID: 1469163503}
   indoorTone: {fileID: 565864630}
   indoorWind: {fileID: 233463563}
-  outdoorVolume: 0.85
-  outdoorVolumeInside: 0.32
+  outdoorVolume: 0.26
+  outdoorVolumeInside: 0.11
   indoorToneVolume: 0.32
   indoorWindVolume: 0.28
   fadeTime: 1.2
@@ -67576,7 +67576,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 24fb65be34e55c44ba095974ebb2ea56, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.85
+  m_Volume: 0.26
   m_Pitch: 1
   Loop: 1
   Mute: 0

@@ -16,8 +16,9 @@ namespace SilentHall.Gameplay
         public AudioSource indoorTone;       // room tone, 2D loop
         public AudioSource indoorWind;       // wind heard through the walls, 2D loop
 
-        public float outdoorVolume = 0.85f;
-        public float outdoorVolumeInside = 0.3f;
+        // The storm recording is mastered loud: at 0.85 it covered footsteps and the front door (QA 2026-12-09).
+        public float outdoorVolume = 0.26f;
+        public float outdoorVolumeInside = 0.11f;
         public float indoorToneVolume = 0.35f;
         public float indoorWindVolume = 0.3f;
         public float fadeTime = 1.2f;

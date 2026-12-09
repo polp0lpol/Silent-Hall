@@ -652,7 +652,7 @@ namespace SilentHall.EditorTools
 
         static void BuildAudio(Transform parent, Transform listener, Light flash, float[] thunder)
         {
-            var storm = Loop2D(parent, "StormBed", "rain-weather-lightning-thunder.mp3", 0.85f);
+            var storm = Loop2D(parent, "StormBed", "rain-weather-lightning-thunder.mp3", 0.26f);
             var lowPass = storm.gameObject.AddComponent<AudioLowPassFilter>();
             lowPass.cutoffFrequency = 22000f;
             var tone = Loop2D(parent, "IndoorRoomTone", "room-tone.mp3", 0f);
@@ -671,8 +671,8 @@ namespace SilentHall.EditorTools
             amb.outdoorLowPass = lowPass;
             amb.indoorTone = tone;
             amb.indoorWind = wind;
-            amb.outdoorVolume = 0.85f;
-            amb.outdoorVolumeInside = 0.32f;
+            amb.outdoorVolume = 0.26f;        // footsteps and doors must stay clearly above the storm bed
+            amb.outdoorVolumeInside = 0.11f;
             amb.indoorToneVolume = 0.32f;
             amb.indoorWindVolume = 0.28f;
 
