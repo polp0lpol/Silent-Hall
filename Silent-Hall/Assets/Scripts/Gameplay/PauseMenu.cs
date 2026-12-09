@@ -14,6 +14,7 @@ namespace SilentHall.Gameplay
         public Button continueButton;
         public Button menuButton;
         public string menuScene = "MainMenu";
+        [SerializeField] Sprite sliderHandleSprite;
 
         static int s_SuppressFrame = -1;
         bool m_Paused;
@@ -189,7 +190,7 @@ namespace SilentHall.Gameplay
             return text;
         }
 
-        static Slider CreateSlider(Transform parent, string name, Vector2 position, float min, float max, float initial)
+        Slider CreateSlider(Transform parent, string name, Vector2 position, float min, float max, float initial)
         {
             var root = new GameObject(name, typeof(RectTransform), typeof(Slider));
             root.transform.SetParent(parent, false);
@@ -213,7 +214,7 @@ namespace SilentHall.Gameplay
             fillRect.offsetMax = new Vector2(0f, -8f);
 
             var handle = CreateImageChild(root.transform, "Handle", new Color(0.92f, 0.88f, 0.79f), Vector2.zero, new Vector2(22f, 22f));
-            handle.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/Knob.psd");
+            handle.sprite = sliderHandleSprite;
             handle.rectTransform.anchorMin = new Vector2(0f, 0.5f);
             handle.rectTransform.anchorMax = new Vector2(0f, 0.5f);
             var slider = root.GetComponent<Slider>();
@@ -248,8 +249,11 @@ namespace SilentHall.Gameplay
             rect.sizeDelta = new Vector2(380f, 62f);
             rect.anchoredPosition = position;
             var image = go.GetComponent<Image>();
-            image.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/UISprite.psd");
-            image.type = Image.Type.Sliced;
+            if (continueButton != null && continueButton.targetGraphic is Image existingImage)
+            {
+                image.sprite = existingImage.sprite;
+                image.type = existingImage.type;
+            }
             image.color = Color.white;
             var button = go.GetComponent<Button>();
             var colors = button.colors;

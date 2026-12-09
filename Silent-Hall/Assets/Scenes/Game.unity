@@ -30514,6 +30514,7 @@ MonoBehaviour:
   continueButton: {fileID: 1734106272}
   menuButton: {fileID: 1281497841}
   menuScene: MainMenu
+  sliderHandleSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!225 &695947832
 CanvasGroup:
   m_ObjectHideFlags: 0
