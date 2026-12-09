@@ -29,6 +29,7 @@ namespace SilentHall.EditorTools
 
             // --------------------------------------------------- static scan
             fails += ScanScene(scene, sb);
+            fails += CheckRoofClosed(sb);
 
             var player = Object.FindFirstObjectByType<FirstPersonController>();
             var playerPos = player.transform.position;

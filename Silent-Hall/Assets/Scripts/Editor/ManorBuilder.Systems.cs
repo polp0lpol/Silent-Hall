@@ -325,6 +325,8 @@ namespace SilentHall.EditorTools
             MakeStatic(m, StaticKind.Architecture, 0.4f);
             KeepFacadeWindowsVisible(m);
             DoubleSidedGI(m);
+            // the model has no roofing (see ManorBuilder.Roof)
+            BuildManorRoof(parent);
             // detailed porch parts (columns, balustrade, stair cheeks) collide exactly
             foreach (var mf in m.GetComponentsInChildren<MeshFilter>())
             {

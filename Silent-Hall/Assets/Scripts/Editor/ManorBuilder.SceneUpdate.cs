@@ -76,5 +76,30 @@ namespace SilentHall.EditorTools
             sb.AppendLine($"path samples {s_Path.Count}, length {PathLength():0.0} m, spawn to gate {ForestWalk} m");
             return sb.ToString();
         }
+
+        [MenuItem("Silent Hall/Update Mansion Roof In Saved Scene")]
+        static void UpdateRoofMenu() => Debug.Log(UpdateRoof());
+
+        /// <summary>
+        /// Puts the rebuilt roof covering (ManorBuilder.Roof) on the mansion of the saved Game scene, replacing an earlier
+        /// one, without a full rebuild. Bake the lighting afterwards: the roof is lightmapped architecture.
+        /// </summary>
+        public static string UpdateRoof()
+        {
+            var scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+            ResetState();
+            var manor = scene.GetRootGameObjects().First(g => g.name == "Manor").transform;
+            if (manor.Find("Mansion") == null) throw new System.Exception("Manor/Mansion not found");
+            var old = manor.Find("MansionRoof");
+            bool replaced = old != null;
+            if (replaced) Object.DestroyImmediate(old.gameObject);
+            var roof = BuildManorRoof(manor);
+            roof.transform.SetSiblingIndex(manor.Find("Mansion").GetSiblingIndex() + 1);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            var mesh = roof.GetComponent<MeshFilter>().sharedMesh;
+            return $"{(replaced ? "replaced" : "added")} Manor/MansionRoof: {mesh.vertexCount} vertices, {mesh.triangles.Length / 3} triangles, bounds {roof.GetComponent<MeshRenderer>().bounds}";
+        }
     }
 }
