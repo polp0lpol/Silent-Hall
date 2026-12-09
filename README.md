@@ -22,4 +22,4 @@ Silent Hall — детективная головоломка от первог�
 | `Tab` | Дневник улик |
 | `Esc` | Пауза, закрыть дневник или записку |
 
-Игра запускается из сцены `Silent-Hall/Assets/Scenes/MainMenu.unity` (Unity `6000.3.29f1`). Улики и снимки сохраняются в `Application.persistentDataPath/EvidenceCamera/campaign`.
+Игра запускается из сцены `Silent-Hall/Assets/Scenes/MainMenu.unity` (Unity `6000.3.29f1`). 
