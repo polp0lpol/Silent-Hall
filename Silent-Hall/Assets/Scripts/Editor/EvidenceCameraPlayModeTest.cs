@@ -148,6 +148,7 @@ namespace SilentHall.EditorTools
                     case 6:
                         CheckCampaign();
                         CheckReachableEvidence();
+                        CheckIntroNoteAim();
                         break;
                     case 7:
                         if (s_StoryShot < StoryClueIds.Length)
@@ -468,7 +469,7 @@ namespace SilentHall.EditorTools
                         view.transform.SetPositionAndRotation(eye, look);
                         if (!detector.FindVisible(view, player.transform).Contains(clue))
                             continue;
-                        if (story)
+                        if (story || clue.GetComponent<Note>() != null)
                             StoryViews[clue.Id] = new Pose(eye, look);
                         return true;
                     }
@@ -494,11 +495,10 @@ namespace SilentHall.EditorTools
             {
                 view.SetPositionAndRotation(shot.position, shot.rotation);
                 var interactor = Object.FindFirstObjectByType<PlayerInteractor>();
-                Ray ray = View(player).ViewportPointToRay(new Vector3(.5f, .5f));
-                Check(Physics.Raycast(ray, out var hit, interactor.range, interactor.mask, QueryTriggerInteraction.Ignore)
-                    && hit.collider.GetComponentInParent<Note>() == note, $"The normal interaction ray reaches {id}");
+                Check(interactor.FindTarget() == note, $"Direct aiming reaches {id}");
                 Check(equipment.TryTakePhoto(), $"The gameplay shutter saved a shot of {id}");
-                note.Interact(interactor);
+                CheckNearbyReading(interactor, note, view);
+                interactor.FindTarget().Interact(interactor);
                 Check(NoteReader.IsOpen && NoteReader.Instance.bodyText.text == note.body,
                     $"The reading panel opens the full text for {id}");
                 NoteReader.Instance.Close();
@@ -515,6 +515,67 @@ namespace SilentHall.EditorTools
             string caseRoot = Path.Combine(Application.persistentDataPath, "EvidenceCamera", manager.Profile);
             string preview = Directory.GetFiles(caseRoot, record.photoId + ".png", SearchOption.AllDirectories).Single();
             File.Copy(preview, Path.Combine("Logs", id + ".png"), true);
+        }
+
+        static void CheckIntroNoteAim()
+        {
+            var interactor = Object.FindFirstObjectByType<PlayerInteractor>();
+            var view = interactor.viewCamera.transform;
+            var saved = new Pose(view.position, view.rotation);
+            Pose intro = StoryViews["manor-intro-note"];
+            view.SetPositionAndRotation(intro.position, intro.rotation);
+            try
+            {
+                CheckNearbyReading(interactor, GameObject.Find("IntroNote").GetComponent<Note>(), view);
+            }
+            finally
+            {
+                view.SetPositionAndRotation(saved.position, saved.rotation);
+            }
+        }
+
+        static void CheckNearbyReading(PlayerInteractor interactor, Note note, Transform view)
+        {
+            Vector3 center = note.GetComponent<Collider>().bounds.center;
+            var facing = new Pose(view.position, view.rotation);
+            foreach (Vector3 axis in new[] { view.right, -view.right, view.up, -view.up })
+            {
+                foreach (float offset in new[] { .12f, .18f, .24f })
+                {
+                    Vector3 target = center + axis * offset;
+                    view.rotation = Quaternion.LookRotation(target - view.position);
+                    Ray ray = interactor.viewCamera.ViewportPointToRay(new Vector3(.5f, .5f));
+                    bool direct = Physics.Raycast(ray, out var hit, interactor.range, interactor.mask,
+                        QueryTriggerInteraction.Ignore) && hit.collider.GetComponentInParent<Note>() == note;
+                    if (direct || interactor.FindTarget() != note)
+                        continue;
+
+                    Check(true, $"Reading selects {note.name} when the centre ray misses it");
+                    var obstacle = new GameObject("Test occluder", typeof(BoxCollider));
+                    obstacle.transform.position = Vector3.Lerp(view.position, center, .5f);
+                    obstacle.GetComponent<BoxCollider>().size = Vector3.one * .55f;
+                    Physics.SyncTransforms();
+                    try
+                    {
+                        Check(interactor.FindTarget() != note, $"A solid obstruction blocks reading {note.name}");
+                    }
+                    finally
+                    {
+                        obstacle.SetActive(false);
+                        Object.Destroy(obstacle);
+                        Physics.SyncTransforms();
+                    }
+
+                    Vector3 retreat = (facing.position - center).normalized;
+                    var offCentre = new Pose(view.position, view.rotation);
+                    view.SetPositionAndRotation(center + retreat * (interactor.range + .4f), facing.rotation);
+                    Check(interactor.FindTarget() != note, $"{note.name} is out of reach beyond interaction range");
+                    view.SetPositionAndRotation(offCentre.position, offCentre.rotation);
+                    return;
+                }
+            }
+
+            Check(false, $"Reading requires a direct hit on {note.name}");
         }
 
         static void Check(bool success, string message)

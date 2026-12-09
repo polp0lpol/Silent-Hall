@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c765d3fb98e006c4aa376e50b53e2e7f, type: 2}
+  - {fileID: 2100000, guid: 38aacdc0f114aff408b1e3c65f8e5c30, type: 2}
   - {fileID: 2100000, guid: e6b4d8c7cd8e23640a9c8e51f9eab3a9, type: 2}
   - {fileID: 2100000, guid: e72d3889b43c8da48a87fa740ca14902, type: 2}
   - {fileID: 2100000, guid: e9ef2550b89848c47a0ad530c7ff8eca, type: 2}
