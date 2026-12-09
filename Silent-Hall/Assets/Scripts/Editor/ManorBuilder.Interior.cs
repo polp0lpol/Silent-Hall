@@ -38,6 +38,8 @@ namespace SilentHall.EditorTools
             public float Y0 => level == 0 ? GroundY : UpperY;
             public float WallTop => level == 0 ? GroundWallTop : UpperWallTop;
             public float CeilTop => level == 0 ? GroundCeilTop : UpperCeilTop;
+            // The porch slab extends through the doorway under the vestibule boards.
+            public float FinishedFloorY => id == "Vestibule" ? Y0 + 0.006f : Y0;
             public float CeilY => WallTop;
             public Vector3 Center => new Vector3((x0 + x1) * 0.5f, Y0, (z0 + z1) * 0.5f);
             public bool Contains(float x, float z, float eps) => x >= x0 - eps && x <= x1 + eps && z >= z0 - eps && z <= z1 + eps;
@@ -561,7 +563,7 @@ namespace SilentHall.EditorTools
                     Ceiling(cl, "Ceiling_UpperHall", r.x0, r.x1, r.z0, r.z1, r.CeilTop);
                     continue;
                 }
-                FloorQuad(fl, "Floor_" + r.id, r.floor, r.x0, r.x1, r.z0, r.z1, r.Y0, r.surface);
+                FloorQuad(fl, "Floor_" + r.id, r.floor, r.x0, r.x1, r.z0, r.z1, r.FinishedFloorY, r.surface);
                 if (r.id == "Hall")
                 {
                     Ceiling(cl, "Ceiling_Hall_E", StairX, XProj, ZBack, ZVest, r.CeilTop);

@@ -233,10 +233,10 @@ namespace SilentHall.EditorTools
             bool alongX = (x1 - x0) > (z1 - z0);
             float len = alongX ? x1 - x0 : z1 - z0;
             float wid = alongX ? z1 - z0 : x1 - x0;
-            var go = Spawn("Sketchfab/MansionHallwayKit/HallwayRunner.fbx", s_Furn, new Vector3((x0 + x1) * 0.5f, r.Y0 + 0.002f, (z0 + z1) * 0.5f),
+            var go = Spawn("Sketchfab/MansionHallwayKit/HallwayRunner.fbx", s_Furn, new Vector3((x0 + x1) * 0.5f, r.FinishedFloorY + 0.002f, (z0 + z1) * 0.5f),
                 alongX ? 90f : 0f, new Vector3(wid, 0.5f, len / 5.8f), r.id + "_Runner");
             MakeStatic(go, StaticKind.Architecture, 0.4f);
-            var bc = Box(s_Furn, r.id + "_RunnerSurface", new Vector3((x0 + x1) * 0.5f, r.Y0 + 0.005f, (z0 + z1) * 0.5f),
+            var bc = Box(s_Furn, r.id + "_RunnerSurface", new Vector3((x0 + x1) * 0.5f, r.FinishedFloorY + 0.005f, (z0 + z1) * 0.5f),
                 new Vector3(x1 - x0, 0.01f, z1 - z0));
             bc.gameObject.AddComponent<SurfaceTag>().kind = SurfaceKind.Carpet;
         }
