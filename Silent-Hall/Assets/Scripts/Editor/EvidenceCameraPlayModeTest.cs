@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SilentHall.Gameplay;
@@ -16,6 +17,13 @@ namespace SilentHall.EditorTools
     {
         const string GameScene = "Assets/Scenes/Game.unity";
         const string Session = "SilentHall.EvidenceTest.";
+        static readonly string[] StoryClueIds =
+        {
+            "manor-housekeeper-statement", "manor-solicitor-letter", "manor-duty-ledger"
+        };
+
+        static readonly Dictionary<string, Pose> StoryViews = new();
+        static int s_StoryShot;
         static int s_Stage;
         static int s_Errors;
         static double s_ReadyAt;
@@ -98,11 +106,12 @@ namespace SilentHall.EditorTools
                 if (SessionState.GetBool(Session + "reload", false))
                 {
                     AssertRestored(manager);
+                    Check(StoryClueIds.All(manager.HasDiscovered), "All three story clues survive a full restart");
                     var store = new EvidenceSaveSystem(SessionState.GetString(Session + "profile", ""));
                     Check(store.StartNewGame(), "Starting a new case saves a fresh journal");
                     EditorSceneManager.LoadSceneInPlayMode(GameScene, new LoadSceneParameters(LoadSceneMode.Single));
                     SessionState.SetBool(Session + "reload", false);
-                    s_Stage = 7;
+                    s_Stage = 8;
                     s_ReadyAt = EditorApplication.timeSinceStartup + .6;
                     return;
                 }
@@ -139,9 +148,22 @@ namespace SilentHall.EditorTools
                     case 6:
                         CheckCampaign();
                         CheckReachableEvidence();
+                        break;
+                    case 7:
+                        if (s_StoryShot < StoryClueIds.Length)
+                        {
+                            CheckStoryPhoto(manager, StoryClueIds[s_StoryShot++]);
+                            s_ReadyAt = EditorApplication.timeSinceStartup + .9;
+                            return;
+                        }
+                        var journal = Object.FindFirstObjectByType<EvidenceJournalUI>();
+                        Check(journal.TrySetOpen(true) && journal.GetComponentsInChildren<EvidenceEntryUI>(true)
+                            .Count(entry => entry.Thumbnail.texture != null) >= StoryClueIds.Length + 2,
+                            "The journal lists the captured story clues with their thumbnails");
+                        journal.TrySetOpen(false);
                         Finish(true);
                         return;
-                    case 7:
+                    case 8:
                         Check(manager.Records.Count == 0, "New case remains empty after scene reload");
                         Finish(true);
                         return;
@@ -341,7 +363,7 @@ namespace SilentHall.EditorTools
 
         static void AssertRestored(EvidenceManager manager)
         {
-            Check(manager.Records.Count == 2 && manager.Records[0].order == 1 && manager.Records[1].order == 2
+            Check(manager.Records.Count >= 2 && manager.Records[0].order == 1 && manager.Records[1].order == 2
                 && manager.Records[0].viewed && !manager.Records[1].viewed,
                 "Discovery IDs, order and read state survive reloading");
             var photo = manager.LoadPhoto(manager.Records[0]);
@@ -389,11 +411,13 @@ namespace SilentHall.EditorTools
             var view = View(player);
             var detector = Object.FindFirstObjectByType<EvidenceDetector>();
             var clues = Object.FindObjectsByType<Evidence>(FindObjectsSortMode.None);
-            Check(clues.Select(clue => clue.Id).OrderBy(id => id).SequenceEqual(new[]
+            var expected = new[]
             {
                 "manor-intro-note", "manor-library-volumes", "manor-study-clock",
                 "manor-vestibule-case", "manor-vestibule-portrait"
-            }), "All five clues are attached to the original Game scene props");
+            }.Concat(StoryClueIds);
+            Check(expected.All(id => clues.Count(clue => clue.Id == id) == 1),
+                "Each of the eight campaign clues has a unique instance in Game");
             var model = view.transform.Find("Camera in hands").GetComponentInChildren<MeshRenderer>(true);
             Check(model.sharedMaterials.Length == 4 && model.sharedMaterials.Count(material => material.mainTexture != null) == 3,
                 "The first-person camera uses its textured leather, metal and cloth materials in Game");
@@ -413,7 +437,7 @@ namespace SilentHall.EditorTools
                     allReachable &= reachable;
                     File.AppendAllText(Report, $"{(reachable ? "PASS" : "FAIL")} A floor-level view can photograph {clue.Id} at {bounds}\n");
                 }
-                Check(allReachable, "All five production clues have a valid shooting position");
+                Check(allReachable, "Campaign clues have valid shooting positions");
             }
             finally
             {
@@ -423,14 +447,16 @@ namespace SilentHall.EditorTools
             bool CanPhotograph(Vector3 center, Evidence clue)
             {
                 int clear = 0;
-                foreach (float radius in new[] { .85f, 1.1f, 1.45f, 2f, 2.6f })
+                bool story = StoryClueIds.Contains(clue.Id);
+                Vector3 approach = story ? -clue.transform.forward : Vector3.forward;
+                foreach (float radius in new[] { .72f, .85f, 1.1f, 1.45f, 2f, 2.6f })
                 {
                     for (int i = 0; i < 16; i++)
                     {
-                        Vector3 side = Quaternion.Euler(0f, i * 22.5f, 0f) * Vector3.forward * radius;
+                        Vector3 side = Quaternion.Euler(0f, i * 22.5f, 0f) * approach * radius;
                         if (!Physics.Raycast(center + side + Vector3.up * .45f, Vector3.down, out var floor, 3.2f,
                                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-                            || floor.normal.y < .8f)
+                            || floor.normal.y < .8f || (story && floor.point.y > center.y - .35f))
                             continue;
                         Vector3 feet = floor.point + Vector3.up * .1f;
                         if (Physics.CheckCapsule(feet + Vector3.up * .25f, feet + Vector3.up * 1.5f, .21f,
@@ -438,15 +464,57 @@ namespace SilentHall.EditorTools
                             continue;
                         clear++;
                         Vector3 eye = feet + Vector3.up * 1.55f;
-                        view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(center - eye));
-                        if (detector.FindVisible(view, player.transform).Contains(clue))
-                            return true;
+                        Quaternion look = Quaternion.LookRotation(center - eye);
+                        view.transform.SetPositionAndRotation(eye, look);
+                        if (!detector.FindVisible(view, player.transform).Contains(clue))
+                            continue;
+                        if (story)
+                            StoryViews[clue.Id] = new Pose(eye, look);
+                        return true;
                     }
                 }
                 File.AppendAllText(Report, $"{clue.Id}: {clear} clear positions. Camera mask {view.cullingMask}. "
                     + $"Renderers: {string.Join(", ", clue.GetComponentsInChildren<Renderer>().Select(part => $"{part.name}, layer={part.gameObject.layer}, enabled={part.enabled}"))}\n");
                 return false;
             }
+        }
+
+        static void CheckStoryPhoto(EvidenceManager manager, string id)
+        {
+            var clue = Object.FindObjectsByType<Evidence>(FindObjectsSortMode.None).Single(candidate => candidate.Id == id);
+            var note = clue.GetComponent<Note>();
+            Check(note != null && note.body == clue.Description, $"Examination and journal show the same text for {id}");
+            var equipment = Object.FindFirstObjectByType<CameraEquipmentController>();
+            var player = Object.FindFirstObjectByType<FirstPersonController>();
+            var view = View(player).transform;
+            var savedPose = new Pose(view.position, view.rotation);
+            Pose shot = StoryViews[id];
+            Check(equipment.SetEquipped(true), "Camera equips in Game for the story clue");
+            try
+            {
+                view.SetPositionAndRotation(shot.position, shot.rotation);
+                var interactor = Object.FindFirstObjectByType<PlayerInteractor>();
+                Ray ray = View(player).ViewportPointToRay(new Vector3(.5f, .5f));
+                Check(Physics.Raycast(ray, out var hit, interactor.range, interactor.mask, QueryTriggerInteraction.Ignore)
+                    && hit.collider.GetComponentInParent<Note>() == note, $"The normal interaction ray reaches {id}");
+                Check(equipment.TryTakePhoto(), $"The gameplay shutter saved a shot of {id}");
+                note.Interact(interactor);
+                Check(NoteReader.IsOpen && NoteReader.Instance.bodyText.text == note.body,
+                    $"The reading panel opens the full text for {id}");
+                NoteReader.Instance.Close();
+            }
+            finally
+            {
+                view.SetPositionAndRotation(savedPose.position, savedPose.rotation);
+            }
+            var record = manager.Records.SingleOrDefault(item => item.id == id);
+            Check(record != null && record.description == note.body, $"The shot added {id} and its text to the journal");
+            var photo = manager.LoadPhoto(record);
+            Check(photo != null && photo.width >= 320, $"The journal PNG for {id} can be decoded");
+            Object.Destroy(photo);
+            string caseRoot = Path.Combine(Application.persistentDataPath, "EvidenceCamera", manager.Profile);
+            string preview = Directory.GetFiles(caseRoot, record.photoId + ".png", SearchOption.AllDirectories).Single();
+            File.Copy(preview, Path.Combine("Logs", id + ".png"), true);
         }
 
         static void Check(bool success, string message)
