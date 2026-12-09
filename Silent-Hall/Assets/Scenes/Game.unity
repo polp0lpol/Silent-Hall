@@ -15,14 +15,14 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.062, g: 0.072, b: 0.088, a: 1}
+  m_FogColor: {r: 0.055, g: 0.064, b: 0.078, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.021
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.115, g: 0.135, b: 0.175, a: 1}
-  m_AmbientEquatorColor: {r: 0.075, g: 0.082, b: 0.095, a: 1}
-  m_AmbientGroundColor: {r: 0.04, g: 0.038, b: 0.036, a: 1}
+  m_AmbientSkyColor: {r: 0.17, g: 0.2, b: 0.26, a: 1}
+  m_AmbientEquatorColor: {r: 0.11, g: 0.12, b: 0.14, a: 1}
+  m_AmbientGroundColor: {r: 0.058, g: 0.055, b: 0.052, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -21674,8 +21674,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.CameraGrade
   shader: {fileID: 4800000, guid: 586a17b937324ad4fa20af7212b7c595, type: 3}
-  exposure: 1.08
-  contrast: 1.05
+  exposure: 0.9
+  contrast: 1.06
   saturation: 0.84
   shadowTint: {r: 0.86, g: 0.93, b: 1.04, a: 1}
   highlightTint: {r: 1.04, g: 0.99, b: 0.92, a: 1}
@@ -55045,7 +55045,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 0.58, g: 0.68, b: 0.88, a: 1}
-  m_Intensity: 0.42
+  m_Intensity: 0.46
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

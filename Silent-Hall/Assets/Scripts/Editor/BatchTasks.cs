@@ -117,6 +117,11 @@ namespace SilentHall.EditorTools
 
         public static void UpdateRoof() => Guarded(ManorBuilder.UpdateRoof);
 
+        /// <summary>Night look (moon, sky, ambient, fog, bounce, camera grade) on the saved Game scene, then rebake.</summary>
+        public static void ApplyNightLighting() => Guarded(ManorBuilder.ApplyNightLighting);
+
+        public static void ImageStats() => Guarded(ManorBuilder.ImageStats);
+
         /// <summary>Windows player build of the scenes in the build settings into -shOut (outside the project).</summary>
         public static void BuildPlayer()
         {

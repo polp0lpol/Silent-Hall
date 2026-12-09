@@ -428,8 +428,8 @@ namespace SilentHall.EditorTools
             moon.type = LightType.Directional;
             moon.lightmapBakeType = LightmapBakeType.Mixed;
             moon.color = new Color(0.58f, 0.68f, 0.88f);
-            moon.intensity = 0.42f;
-            moon.bounceIntensity = 1.2f;
+            moon.intensity = MoonIntensity;
+            moon.bounceIntensity = MoonBounce;
             moon.shadows = LightShadows.Soft;
             moon.shadowStrength = 0.82f;
             moon.shadowBias = 0.05f;
@@ -450,14 +450,7 @@ namespace SilentHall.EditorTools
             flash.enabled = false;
 
             RenderSettings.sun = moon;
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.115f, 0.135f, 0.175f);
-            RenderSettings.ambientEquatorColor = new Color(0.075f, 0.082f, 0.095f);
-            RenderSettings.ambientGroundColor = new Color(0.04f, 0.038f, 0.036f);
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.062f, 0.072f, 0.088f);
-            RenderSettings.fogDensity = 0.021f;
+            ApplyNightRenderSettings();
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
             RenderSettings.reflectionIntensity = 0.7f;
             RenderSettings.defaultReflectionResolution = 128;
@@ -470,7 +463,7 @@ namespace SilentHall.EditorTools
             sky.SetFloat("_AtmosphereThickness", 0.62f);
             sky.SetColor("_SkyTint", new Color(0.32f, 0.36f, 0.45f));
             sky.SetColor("_GroundColor", new Color(0.06f, 0.065f, 0.075f));
-            sky.SetFloat("_Exposure", 0.11f);
+            sky.SetFloat("_Exposure", SkyExposure);
             RenderSettings.skybox = SaveMat(sky, "NightSky");
             return flash;
         }
@@ -605,8 +598,7 @@ namespace SilentHall.EditorTools
             camGo.AddComponent<AudioListener>();
             var grade = camGo.AddComponent<CameraGrade>();
             grade.shader = Shader.Find("Hidden/SilentHall/CameraGrade");
-            grade.exposure = 1.08f;
-            grade.contrast = 1.05f;
+            ApplyNightGrade(grade);
             grade.saturation = 0.84f;
             grade.vignette = 0.26f;
             grade.grain = 0.02f;
@@ -879,7 +871,7 @@ namespace SilentHall.EditorTools
             ls.environmentSampleCount = 128;
             ls.maxBounces = 2;
             ls.filteringMode = LightingSettings.FilterMode.Auto;
-            ls.indirectScale = 1.3f;
+            ls.indirectScale = IndirectScale;
             ls.albedoBoost = 1f;
             EditorUtility.SetDirty(ls);
             Lightmapping.lightingSettings = ls;
