@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2377726866481893585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5318215106091985273}
+  - component: {fileID: 7354905629949559672}
+  - component: {fileID: 7790871197402997128}
+  - component: {fileID: 7783234992061539783}
+  - component: {fileID: 8093006836357547573}
+  - component: {fileID: 4414355635446817469}
+  m_Layer: 0
+  m_Name: SolicitorLetter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5318215106091985273
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &7354905629949559672
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  m_Mesh: {fileID: 4300000, guid: 60480da04ae190d40a77e9d10bc3672f, type: 2}
+--- !u!23 &7790871197402997128
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 943d5b5b21b0e634ea66a502a87fc113, type: 2}
+  - {fileID: 2100000, guid: 09aef76998461d04e88edf4c0a72614e, type: 2}
+  - {fileID: 2100000, guid: c765d3fb98e006c4aa376e50b53e2e7f, type: 2}
+  - {fileID: 2100000, guid: b2f1684de639cd2448bb0ded4cfa9b59, type: 2}
+  - {fileID: 2100000, guid: 4f80e48306af1954db30db9267a61b8e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &7783234992061539783
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.293, y: 0.02, z: 0.337}
+  m_Center: {x: 0.011150256, y: 0.008059999, z: 0.02099415}
+--- !u!114 &8093006836357547573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41525a7dcd21fef41ab429e406054b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.Evidence
+  evidenceId: manor-solicitor-letter
+  title: "\u041F\u0438\u0441\u044C\u043C\u043E \u0445\u043E\u0437\u044F\u0438\u043D\u0430
+    \u043F\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u043C\u0443"
+  description: "\u0413\u043E\u0441\u043F\u043E\u0434\u0438\u043D\u0443 \u043F\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u043C\u0443\n\n\u041F\u043E\u0441\u043B\u0435
+    \u043E\u0434\u0438\u043D\u043D\u0430\u0434\u0446\u0430\u0442\u0438 \u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442
+    \u042D\u043B\u043B\u0438\u0441 \u043F\u0440\u043E\u0432\u043E\u0434\u0438\u0442
+    \u0432\u0430\u0441 \u0447\u0435\u0440\u0435\u0437 \u0431\u043E\u043A\u043E\u0432\u043E\u0439
+    \u0432\u0445\u043E\u0434. \u0414\u043E \u043E\u0433\u043B\u0430\u0448\u0435\u043D\u0438\u044F
+    \u0437\u0430\u0432\u0435\u0449\u0430\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435
+    \u0432\u0441\u0442\u0440\u0435\u0447\u0443 \u0432 \u0442\u0430\u0439\u043D\u0435.\n\n\u0425\u043E\u0437\u044F\u0438\u043D"
+  category: "\u041F\u0438\u0441\u044C\u043C\u0430"
+  investigation: "\u0418\u0441\u0447\u0435\u0437\u043D\u043E\u0432\u0435\u043D\u0438\u0435
+    \u0432 \u0421\u0430\u0439\u043B\u0435\u043D\u0442-\u0425\u043E\u043B\u043B\u0435"
+  investigationOrder: 7
+  maxDistance: 3
+  minimumFrameArea: 0.0011
+  visibilityColliders: []
+--- !u!114 &4414355635446817469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2377726866481893585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09dab0dc206fb66419fb8a882ae2a461, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SilentHall.Gameplay.Note
+  title: "\u041F\u0438\u0441\u044C\u043C\u043E \u0445\u043E\u0437\u044F\u0438\u043D\u0430
+    \u043F\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u043C\u0443"
+  body: "\u0413\u043E\u0441\u043F\u043E\u0434\u0438\u043D\u0443 \u043F\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u043C\u0443\n\n\u041F\u043E\u0441\u043B\u0435
+    \u043E\u0434\u0438\u043D\u043D\u0430\u0434\u0446\u0430\u0442\u0438 \u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442
+    \u042D\u043B\u043B\u0438\u0441 \u043F\u0440\u043E\u0432\u043E\u0434\u0438\u0442
+    \u0432\u0430\u0441 \u0447\u0435\u0440\u0435\u0437 \u0431\u043E\u043A\u043E\u0432\u043E\u0439
+    \u0432\u0445\u043E\u0434. \u0414\u043E \u043E\u0433\u043B\u0430\u0448\u0435\u043D\u0438\u044F
+    \u0437\u0430\u0432\u0435\u0449\u0430\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435
+    \u0432\u0441\u0442\u0440\u0435\u0447\u0443 \u0432 \u0442\u0430\u0439\u043D\u0435.\n\n\u0425\u043E\u0437\u044F\u0438\u043D"
